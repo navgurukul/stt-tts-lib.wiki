@@ -39,7 +39,7 @@ So the numbers say what the library does **if the recogniser behaves as modelled
 | An answer about 1 s after the assistant stops: lost its first word | not run | 0 of 14 | 0 of 14 |
 | A far voice just before the user, delivered as the user's words | not run | 0 of 4 | 0 of 4 |
 | Sentence interruptions that stopped the assistant | 6 of 6 | 6 of 6 | 6 of 6 |
-| Assistant quiet, median after the user starts | 0.37 s | 0.37 s | 0.35 s |
+| Assistant quiet, median after the user starts | 0.37 s | 0.32 s | 0.35 s |
 | One-word interruptions ("stop", "wait") that stopped the assistant | 0 of 10 | 0 of 10 | 0 of 10 |
 | "Okay" / "right" wrongly treated as an interruption | 0 of 4 | 0 of 4 | 0 of 4 |
 | Noises that paused / stopped the assistant | 0 / 0 of 5 | same | same |
