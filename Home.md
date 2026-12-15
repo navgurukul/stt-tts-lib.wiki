@@ -18,10 +18,12 @@ If you learn something by testing, add it with the same detail. If you find an e
 
 - [How it works](How-it-works): the three hooks, the two listening modes, restarts, interruptions, the audio queue.
 - [Browser and device facts](Browser-and-device-facts): what Chrome's recogniser, the voice detector and the runtime actually do.
+- [Conversation bench](Conversation-bench): a repeatable test of turns, pauses, interruptions, noise and echo, and what it has shown.
 - [Review, test and release](Review-test-and-release): who merges, what must be tested by hand, how a release is cut.
 - [Open questions](Open-questions): what nobody has verified yet.
 
 ## Where things stand (16 December 2026)
 
 - `main` is the code published to npm as `speech-to-speech` 1.0.10.
-- Pull requests 2 to 6 are open. Until they merge, anything this wiki says about them is marked "in PR n".
+- Pull requests 2 to 9 are open. Until they merge, anything this wiki says about them is marked "in PR n".
+- Pull requests 7, 8 and 9 (the bench, listen-ahead, the echo guard) are stacked on 2 + 5 + 6. See [Review, test and release](Review-test-and-release) for the order.

@@ -1,0 +1,61 @@
+A repeatable test of a spoken conversation in `"vad"` mode. It arrives with PR 7. Everything on this page is **Measured** on the bench, in December 2026, unless marked otherwise. Read "What is real" before quoting any number.
+
+## Running it
+
+```bash
+powershell -File bench/make-clips.ps1   # once, on Windows: makes the voice clips
+npm run bench                           # all scenarios, headless Chrome
+npm run bench -- --only=turn,pause      # some of them
+npm run bench -- --only=echo --echoLevels=-12 --log=1
+```
+
+A full run takes 10 to 17 minutes, depending on the branch. One run at a time: it uses fixed ports. Results go to `bench/results/<label>.json`, with one row per clip. `bench/README.md` lists every switch.
+
+## What is real and what is a stand-in
+
+| Part | On the bench |
+| --- | --- |
+| Voice detector (Silero), conversation layer, interruption logic, audio player | Real, the library's own code |
+| Microphone | Stand-in: a Web Audio graph. No real microphone is opened. |
+| Recogniser | Stand-in. It is scripted from each clip's word timings and takes 300 ms from `start()` to hearing anything. Nothing is sent to a speech service. |
+| The user | Computer voices: two Windows voices, 50 clips |
+| The assistant's voice | Recorded clips in place of Piper |
+| Echo | The assistant's audio fed back into the microphone 40 ms late at a fixed level. No echo cancellation, no automatic gain, no room. |
+
+So the numbers say what the library does **if the recogniser behaves as modelled**. One number in that model was measured (see [Browser and device facts](Browser-and-device-facts)); the rest are assumptions. Nothing here used a real microphone, real loudspeakers or a phone. [Open questions](Open-questions) 2, 3, 9, 10 and 11 are the checks that would confirm or overturn this page.
+
+## Results
+
+"Base" is PR 2 with PR 5 and PR 6 merged. Each later column adds one pull request.
+
+| Measure | Base | + listen-ahead (PR 8) | + echo guard (PR 9) |
+| --- | --- | --- | --- |
+| Turns delivered | 8 of 14 | 14 of 14 | 14 of 14 |
+| Turns that lost their first word | 14 of 14 | 0 of 14 | 0 of 14 |
+| Words lost | 33 of 96 | 0 of 96 | 0 of 96 |
+| End of turn, median after speech ends | 1.37 s | 1.37 s | 1.38 s |
+| Cut off in a 0.7 s / 1.0 s / 1.5 s thinking pause | 0 / 0 / 6 of 6 | same | same |
+| An answer about 0.4 s after the assistant stops: lost its first word | not run | 14 of 14 | 14 of 14 |
+| An answer about 1 s after the assistant stops: lost its first word | not run | 0 of 14 | 0 of 14 |
+| A far voice just before the user, delivered as the user's words | not run | 0 of 4 | 0 of 4 |
+| Sentence interruptions that stopped the assistant | 6 of 6 | 6 of 6 | 6 of 6 |
+| Assistant quiet, median after the user starts | 0.37 s | 0.37 s | 0.35 s |
+| One-word interruptions ("stop", "wait") that stopped the assistant | 0 of 10 | 0 of 10 | 0 of 10 |
+| "Okay" / "right" wrongly treated as an interruption | 0 of 4 | 0 of 4 | 0 of 4 |
+| Noises that paused / stopped the assistant | 0 / 0 of 5 | same | same |
+| Self-pauses in one reply, echo at -6, -12, -20 dB | 12 to 13 each | 12 each | 0 |
+| Self-pauses in one reply, echo at -30 dB | 8 to 12 | 11 | 0 |
+| Self-pauses in one reply, echo at -40 dB | 0 | 0 | 0 |
+
+## What it showed
+
+1. **The start of every turn was lost.** The recogniser was opened when the detector reported speech, 250 ms after the speech began, and needed about 300 ms more. "My name is Ravi and I live" arrived as "ravi and i live". "Yes." and "Five." did not arrive at all. Opening the recogniser while waiting (PR 8) removes this, except for an answer given within about half a second of the assistant stopping.
+2. **A lone "stop" does not interrupt.** The recogniser is closed while the assistant speaks. With `listenAhead: "always"` (PR 9, opt-in) it was 10 of 10, and the quick answer kept its first word in 14 of 14.
+3. **`"always"` is not safe where the recogniser can hear the assistant.** With the model told to transcribe the assistant's voice, a user who said only "okay" was delivered as "describes how water okay moves" and it counted as an interruption, 4 of 4. Whether Chrome really does this through a loudspeaker is [open question](Open-questions) 10.
+4. **Echo pauses the assistant constantly, and a stricter detector does not help.** At `positiveSpeechThreshold` 0.8 and `minSpeechMs` 400 the self-pauses were 12 / 11 / 10 / 9 against 13 / 13 / 12 / 12. An echo is real speech.
+5. **Comparing loudness does help.** With the echo guard (PR 9) there were no self-pauses at any level, and with echo on at -12 dB a sentence still interrupted 6 of 6 times. A loud noise then paused the assistant for a moment in 4 of 5 cases; it carried on each time.
+6. **Thinking pauses.** A 1.5 s pause in the middle of a sentence ends the turn every time (`minSilenceMs` is 1200). The end-of-turn model in PR 4 is the attempt at that; it is not part of these numbers.
+
+## Using it for a change
+
+Run it before and after, with the same clips, and put both tables in the pull request. If a number moves that you did not mean to move, find out why before asking for review. If you change what the scripted recogniser assumes, say so: the earlier numbers are then not comparable.

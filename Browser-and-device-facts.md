@@ -11,6 +11,7 @@ What the browser, the voice detector and the runtime actually do. Each entry say
 | `SpeechRecognition.start(track)` with an audio track you supply returns empty text on the web service. It works on-device. | **Measured.** Chrome 159, Windows. This is why `microphone: "managed"` (PR 3) is used only for on-device sessions. |
 | Word error rate on `en-IN` with a video playing in the background: 22% web service, 18.5% on-device, 25% on-device with the managed microphone. | **Measured**, one run, real microphone, reported on PR 3 by `mayur-ng`. Too small to rank the three; it does show the managed microphone gave no gain. |
 | A sentence mixing Hindi and English was dropped by both the web service and the on-device recogniser. | **Measured**, same run. The recogniser's limit, not the library's. |
+| From `start()` to the `audiostart` event (the recogniser really capturing): 260 ms and 404 ms. | **Measured**, two runs, Chrome on one Windows laptop, online recogniser, permission already granted, Dec 2026. Two runs is very little; see [Open questions](Open-questions). |
 | While the microphone permission prompt is open, Chrome fires no `start` event at all. | **Measured.** Chrome 159, Windows. A test page whose permission is at "ask" cannot be used to time the recogniser. |
 | In an embedded Chromium that is not Google Chrome, the web speech service fails with a `network` error. | **Measured** in one desktop app's built-in browser. Test recognition in real Chrome. |
 

@@ -32,6 +32,8 @@ Unit tests use a stand-in for the browser's recogniser and for the microphone. T
 
 Those need a person. Each pull request lists its own device checks; run them and paste what you saw into the pull request.
 
+From PR 7 on there is also `npm run bench`, the [conversation bench](Conversation-bench). It runs the real voice detector, conversation layer and player in headless Chrome against recorded computer voices, and prints a table of numbers. Run it before and after any change to turn-taking or interruptions and put both tables in the pull request. Its recogniser is a model, so it does not replace the checks by hand.
+
 ## Testing by hand
 
 `sample-consumer` is the test app. `npm run speech-to-speech` there builds the library and installs it into the sample; `npm run dev` starts it.
@@ -43,7 +45,13 @@ Those need a person. Each pull request lists its own device checks; run them and
 
 ## Order of the open pull requests
 
-2, then 5, then 6, then 3, then 4. Pull request 2 is the base of the other four. Pull request 4 does not merge until a 20-turn test with real speech has been run and its numbers are in the pull request.
+2, then 5, then 6, then 7 (bench), 8 (listen-ahead), 9 (echo guard). Then 3, then 4.
+
+- Pull request 2 is the base of 3, 4, 5 and 6.
+- Pull requests 7, 8 and 9 are stacked: 7 is based on the branch `integration/vad` (2 with 5 and 6 merged in), 8 on 7, 9 on 8. Once 2, 5 and 6 are in `main`, point 7 at `main`.
+- Pull request 3 changes the same recogniser code as 8. Whichever merges second needs its conflicts resolved by someone who has read both.
+- Pull request 4 does not merge until a 20-turn test with real speech has been run and its numbers are in the pull request.
+- Pull requests 8 and 9 each list a real-microphone check that must be run, and its numbers written on the pull request, before merging.
 
 ## Releases
 
