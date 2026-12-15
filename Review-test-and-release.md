@@ -1,5 +1,3 @@
-# Review, test and release
-
 ## Who merges
 
 The maintainers merge. The author of a pull request does not merge it, however sure they are.

@@ -1,6 +1,4 @@
-# Open questions
-
-Nobody has verified these. Each has an owner to ask and a way to settle it. When one is settled, move the answer to the right page with how it was measured, and delete it here.
+Nobody has verified these. Each has a way to settle it. When one is settled, move the answer to the right page with how it was measured, and delete it here.
 
 | # | Question | Why it matters | How to settle it |
 | --- | --- | --- | --- |

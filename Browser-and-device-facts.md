@@ -1,5 +1,3 @@
-# Browser and device facts
-
 What the browser, the voice detector and the runtime actually do. Each entry says how it is known. "Synthetic voice" means a computer voice played into a stand-in microphone, not a person.
 
 ## Chrome's speech recogniser

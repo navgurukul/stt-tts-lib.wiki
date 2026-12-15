@@ -1,5 +1,3 @@
-# How it works
-
 Everything on this page is **Code**, read at `main` (version 1.0.10, commit `9d6efcf`) unless a line says "in PR n".
 
 ## The pieces
