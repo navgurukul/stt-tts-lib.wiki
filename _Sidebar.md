@@ -1,0 +1,5 @@
+- [Home](Home)
+- [How it works](How-it-works)
+- [Browser and device facts](Browser-and-device-facts)
+- [Review, test and release](Review-test-and-release)
+- [Open questions](Open-questions)
