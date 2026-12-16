@@ -45,18 +45,18 @@ From PR 7 on there is also `npm run bench`, the [conversation bench](Conversatio
 
 ## Order of the open pull requests
 
-Pull request 2 merged on 16 December 2026. What is left: 12 (text to speech in a fresh browser), then 5, then 6, then 7 (bench), 8 (listen-ahead), 9 (echo guard), 10 (real-room test), 11 (shared microphone). Then 3, then 4.
+Pull requests 2 and 12 merged on 16 December 2026. What is left: 5 and 6 (either first), then 7 (bench), 8 (listen-ahead), 9 (echo guard), 10 (real-room test), 11 (shared microphone). Then 3, then 4.
 
-- Pull requests 3, 4, 5, 6 and 12 are based on `main`.
-- Where each stood on the evening of 16 December 2026, from what is written on the pull requests:
-  - 12: `jabid-navgurukul` reports it works on Android and on a laptop. The laptop's browser and version are not written down yet; that is all it still needs. Not merged.
-  - 5: "tested, LGTM" from the same maintainer. The five checks the pull request lists have no written results yet. With the target now desktop, they are to be run on a laptop.
+- Pull requests 3, 4, 5 and 6 are based on `main`. 5 and 6 both add changelog lines at the same place in `README.md`: whichever merges second keeps both blocks. A local trial of `main` + 5 + 6 + 7 to 11 had no other conflict and passed 343 unit tests (17 December).
+- Where each stood in the early hours of 17 December 2026, from what is written on the pull requests:
+  - 5: "tested, LGTM" from `jabid-navgurukul`. The five checks the pull request lists have no written results yet. With the target now desktop, they are to be run on a laptop.
   - 4: tested by the same maintainer with a voice on a Mac: 7 of 10 finished sentences ended by the model, Hindi 6 of 10. Below the bar in the description. **Do not merge yet.**
   - 7: `mayur-ng` ran it and read the code; his two notes on the bench are fixed on the branch.
   - 8: the same maintainer's voice test found two defects (see [Real-room test](Real-room-test)). Fixed on the branch the same day. **Do not merge before he repeats the two tests.**
   - 9: one false pause of about 1 s in a five-minute conversation, same maintainer. Still being tested.
-  - 6, 10, 11, 3: no test results yet.
-- Pull request 12 is small and stands alone. The maintainer who reported the failure runs the same steps on it on a desktop browser before merging.
+  - 6: tested by `jabid-navgurukul` with a voice. The assistant did not pause by itself, a Hindi sentence interrupts it, and interrupting a long reply works. One word interrupts when the microphone hears it clearly; the same report also says one word pauses and then resumes. Which word, how many out of ten, and the device are asked for. Android does not work.
+  - 3: one voice test each with on-device recognition off and on, too small to compare them.
+  - 10, 11: no maintainer results yet.
 - Pull requests 7 to 11 are stacked: 7 is based on the branch `integration/vad` (2 with 5 and 6 merged in), 8 on 7, 9 on 8, 10 on 9, 11 on 10. Once 2, 5 and 6 are in `main`, point 7 at `main`.
 - Pull request 10 adds no library code. Run it on your own machine before merging and add your numbers to [Real-room test](Real-room-test): one machine's numbers are all there is.
 - Pull request 11 does not merge until somebody has run its four checks with their own voice (they are listed on the pull request). It also contradicts the reason pull request 3 keeps its managed microphone to on-device sessions; see [Browser and device facts](Browser-and-device-facts). Settle that before merging 3.
@@ -66,7 +66,7 @@ Pull request 2 merged on 16 December 2026. What is left: 12 (text to speech in a
 
 ## Releases
 
-- `main` is the release line. From 15 December 2026 it equalled npm 1.0.10; since 16 December it also holds pull request 2 and calls itself 1.1.0, which is not published.
+- `main` is the release line. From 15 December 2026 it equalled npm 1.0.10; since 16 December it also holds pull requests 2 and 12 and calls itself 1.1.0, which is not published.
 - Earlier releases were published from per-version branches (`V-009`, `V109`, `V1010`) that were never merged, so `main` stayed at 0.1.8 while npm reached 1.0.10. Cut releases from `main` so this cannot recur.
 - The next version is 1.1.0, not 1.0.11: PR 2 changes defaults (see "Upgrading from 1.0.10" in its README).
 - Publishing to npm is done by a maintainer, after the merge, from `main`.

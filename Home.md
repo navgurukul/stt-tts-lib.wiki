@@ -39,11 +39,11 @@ If you learn something by testing, add it with the same detail. If you find an e
 - [Review, test and release](Review-test-and-release): who merges, what must be tested by hand, how a release is cut.
 - [Open questions](Open-questions): what nobody has verified yet.
 
-## Where things stand (16 December 2026)
+## Where things stand (17 December 2026)
 
-- Pull request 2 merged into `main` on 16 December 2026, after a maintainer re-ran the Android repeated-words case on an emulator. `main` is now 1.0.10 plus pull request 2. It calls itself 1.1.0 and is not published: npm still serves 1.0.10.
-- Pull requests 3 to 12 are open. Until they merge, anything this wiki says about them is marked "in PR n". Where a page says "in PR 2", read "in `main`".
-- Pull request 12 fixes text to speech failing the first time in a fresh browser, found by a maintainer after pull request 2 merged. It goes first. See [Browser and device facts](Browser-and-device-facts).
-- Pull requests 3, 4, 5, 6 and 12 are based on `main`. Pull requests 7 to 11 (the bench, listen-ahead, the echo guard, the real-room test, the shared microphone) are stacked on 2 + 5 + 6. See [Review, test and release](Review-test-and-release) for the order.
+- Pull request 2 merged into `main` on 16 December 2026, after a maintainer re-ran the Android repeated-words case on an emulator. Pull request 12 followed the same evening. `main` is now 1.0.10 plus pull requests 2 and 12. It calls itself 1.1.0 and is not published: npm still serves 1.0.10.
+- Pull requests 3 to 11 are open. Until they merge, anything this wiki says about them is marked "in PR n". Where a page says "in PR 2" or "in PR 12", read "in `main`".
+- Pull request 12 fixed text to speech failing the first time in a fresh browser, found by a maintainer after pull request 2 merged. See [Browser and device facts](Browser-and-device-facts).
+- Pull requests 3, 4, 5 and 6 are based on `main`. Pull requests 7 to 11 (the bench, listen-ahead, the echo guard, the real-room test, the shared microphone) are stacked on 2 + 5 + 6. See [Review, test and release](Review-test-and-release) for the order.
 - A maintainer's test with his own voice on a Mac (16 December) found that PR 8 lost the first of several short words and most quick one-word answers. Both are fixed on the PR 8 branch and wait for him to repeat the test. See [Real-room test](Real-room-test).
 - The real-room test (16 December) measured the library on a real microphone and loudspeakers for the first time. Short version: listen-ahead is needed and works; the browser's echo cancellation does most of the echo guard's job on the one machine tried; Chrome's recogniser hears the loudspeaker unless given the detector's stream; and no single word said over the assistant has yet interrupted it. See [Real-room test](Real-room-test).
