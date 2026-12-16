@@ -45,10 +45,12 @@ From PR 7 on there is also `npm run bench`, the [conversation bench](Conversatio
 
 ## Order of the open pull requests
 
-2, then 5, then 6, then 7 (bench), 8 (listen-ahead), 9 (echo guard). Then 3, then 4.
+2, then 5, then 6, then 7 (bench), 8 (listen-ahead), 9 (echo guard), 10 (real-room test), 11 (shared microphone). Then 3, then 4.
 
 - Pull request 2 is the base of 3, 4, 5 and 6.
-- Pull requests 7, 8 and 9 are stacked: 7 is based on the branch `integration/vad` (2 with 5 and 6 merged in), 8 on 7, 9 on 8. Once 2, 5 and 6 are in `main`, point 7 at `main`.
+- Pull requests 7 to 11 are stacked: 7 is based on the branch `integration/vad` (2 with 5 and 6 merged in), 8 on 7, 9 on 8, 10 on 9, 11 on 10. Once 2, 5 and 6 are in `main`, point 7 at `main`.
+- Pull request 10 adds no library code. Run it on your own machine before merging and add your numbers to [Real-room test](Real-room-test): one machine's numbers are all there is.
+- Pull request 11 does not merge until somebody has run its four checks with their own voice (they are listed on the pull request). It also contradicts the reason pull request 3 keeps its managed microphone to on-device sessions; see [Browser and device facts](Browser-and-device-facts). Settle that before merging 3.
 - Pull request 3 changes the same recogniser code as 8. Whichever merges second needs its conflicts resolved by someone who has read both.
 - Pull request 4 does not merge until a 20-turn test with real speech has been run and its numbers are in the pull request.
 - Pull requests 8 and 9 each list a real-microphone check that must be run, and its numbers written on the pull request, before merging.

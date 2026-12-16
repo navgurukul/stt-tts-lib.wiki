@@ -24,6 +24,8 @@ A full run takes 10 to 17 minutes, depending on the branch. One run at a time: i
 
 So the numbers say what the library does **if the recogniser behaves as modelled**. One number in that model was measured (see [Browser and device facts](Browser-and-device-facts)); the rest are assumptions. Nothing here used a real microphone, real loudspeakers or a phone. [Open questions](Open-questions) 2, 3, 9, 10 and 11 are the checks that would confirm or overturn this page.
 
+The [Real-room test](Real-room-test) has since checked three of the model's assumptions against a real browser, on one machine. The first-word loss is real and worse than modelled (a recogniser opened mid-speech returns nothing at all). The echo scenario here has no echo canceller, and the browser's removed 23 to 29 dB, so this bench overstates how often the assistant pauses itself. And the recogniser does hear the assistant on its own microphone, as scenario 3 below assumed it might.
+
 ## Results
 
 "Base" is PR 2 with PR 5 and PR 6 merged. Each later column adds one pull request.

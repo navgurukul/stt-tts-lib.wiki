@@ -2,5 +2,6 @@
 - [How it works](How-it-works)
 - [Browser and device facts](Browser-and-device-facts)
 - [Conversation bench](Conversation-bench)
+- [Real-room test](Real-room-test)
 - [Review, test and release](Review-test-and-release)
 - [Open questions](Open-questions)

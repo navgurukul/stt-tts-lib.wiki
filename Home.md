@@ -19,11 +19,13 @@ If you learn something by testing, add it with the same detail. If you find an e
 - [How it works](How-it-works): the three hooks, the two listening modes, restarts, interruptions, the audio queue.
 - [Browser and device facts](Browser-and-device-facts): what Chrome's recogniser, the voice detector and the runtime actually do.
 - [Conversation bench](Conversation-bench): a repeatable test of turns, pauses, interruptions, noise and echo, and what it has shown.
+- [Real-room test](Real-room-test): the same conversation on a real microphone, real loudspeakers and Chrome's own recogniser, and what that showed.
 - [Review, test and release](Review-test-and-release): who merges, what must be tested by hand, how a release is cut.
 - [Open questions](Open-questions): what nobody has verified yet.
 
 ## Where things stand (16 December 2026)
 
 - `main` is the code published to npm as `speech-to-speech` 1.0.10.
-- Pull requests 2 to 9 are open. Until they merge, anything this wiki says about them is marked "in PR n".
-- Pull requests 7, 8 and 9 (the bench, listen-ahead, the echo guard) are stacked on 2 + 5 + 6. See [Review, test and release](Review-test-and-release) for the order.
+- Pull requests 2 to 11 are open. Until they merge, anything this wiki says about them is marked "in PR n".
+- Pull requests 7 to 11 (the bench, listen-ahead, the echo guard, the real-room test, the shared microphone) are stacked on 2 + 5 + 6. See [Review, test and release](Review-test-and-release) for the order.
+- The real-room test (16 December) measured the library on a real microphone and loudspeakers for the first time. Short version: listen-ahead is needed and works; the browser's echo cancellation does most of the echo guard's job on the one machine tried; Chrome's recogniser hears the loudspeaker unless given the detector's stream; and no single word said over the assistant has yet interrupted it. See [Real-room test](Real-room-test).
