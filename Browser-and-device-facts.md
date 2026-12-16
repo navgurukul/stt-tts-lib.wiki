@@ -43,6 +43,18 @@ Two things follow for anyone running this:
 - A browser that cached the old files needs its site data cleared once.
 - In production, your own host serves `/ort/` and `/vad/`. Do not give them a long cache lifetime unless their URL changes with each release.
 
+## Voice download for text to speech
+
+| Fact | How it is known |
+| --- | --- |
+| The Piper package's `download()` (`@realtimex/piper-tts-web` 1.1.1) returns before the model file is saved. At the moment it returned, the config file was there (5,033 bytes) and the model file was not; four seconds later the model was there (63,201,294 bytes). | **Measured**, Chrome 159, a new empty profile, voice `en_US-hfc_female-medium`, 16 December 2026. **Code**: it calls its write without waiting for it. |
+| On `main` (with PR 2), in a browser with empty site data, the first text-to-speech start fails with "No graph was found in the protobuf" and the second start works. | **Measured**, 2 of 2 runs, same setup. First reported by `jabid-navgurukul`. Fixed in PR 12. |
+| On `main`, a stored model file that is empty (what a tab closed mid-download can leave) makes every start fail until the site data is cleared. | **Measured**, 2 of 2 starts after emptying the file. **Code**: the package counts a voice as stored if a file of that name exists, whatever its size. Fixed in PR 12. |
+| In PR 12: first start in a fresh browser works and speaks; a second start downloads nothing; an emptied model and a model replaced by 3 MB of junk are both downloaded again and then work. | **Measured**, one run each, headless Chrome 159 on Windows 11. |
+| "No graph was found in the protobuf" has at least two causes: the runtime mismatch in the section above, and the empty model file here. The message alone does not say which. | **Measured** (both). Whether the December measurement of the first cause was partly the second was not re-checked. |
+| The default voice's model is 63 MB, not the "~20MB" the README's troubleshooting table says. | **Measured.** The README line is not corrected yet. |
+| PR 12 on a phone, in Safari or Firefox, with storage turned off, with two tabs starting at once, or on a slow or dropped connection. | **Open.** Unit tests with a fake file system only. |
+
 ## End-of-turn model (PR 4, not merged)
 
 | Fact | How it is known |

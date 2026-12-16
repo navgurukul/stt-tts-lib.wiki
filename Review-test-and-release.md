@@ -45,9 +45,10 @@ From PR 7 on there is also `npm run bench`, the [conversation bench](Conversatio
 
 ## Order of the open pull requests
 
-2, then 5, then 6, then 7 (bench), 8 (listen-ahead), 9 (echo guard), 10 (real-room test), 11 (shared microphone). Then 3, then 4.
+Pull request 2 merged on 16 December 2026. What is left: 12 (text to speech in a fresh browser), then 5, then 6, then 7 (bench), 8 (listen-ahead), 9 (echo guard), 10 (real-room test), 11 (shared microphone). Then 3, then 4.
 
-- Pull request 2 is the base of 3, 4, 5 and 6.
+- Pull requests 3, 4, 5, 6 and 12 are based on `main`.
+- Pull request 12 is small and stands alone. The maintainer who reported the failure runs the same steps on it, on a desktop browser and on a phone, before merging.
 - Pull requests 7 to 11 are stacked: 7 is based on the branch `integration/vad` (2 with 5 and 6 merged in), 8 on 7, 9 on 8, 10 on 9, 11 on 10. Once 2, 5 and 6 are in `main`, point 7 at `main`.
 - Pull request 10 adds no library code. Run it on your own machine before merging and add your numbers to [Real-room test](Real-room-test): one machine's numbers are all there is.
 - Pull request 11 does not merge until somebody has run its four checks with their own voice (they are listed on the pull request). It also contradicts the reason pull request 3 keeps its managed microphone to on-device sessions; see [Browser and device facts](Browser-and-device-facts). Settle that before merging 3.
@@ -57,7 +58,7 @@ From PR 7 on there is also `npm run bench`, the [conversation bench](Conversatio
 
 ## Releases
 
-- `main` is the release line. Since 15 December 2026 it equals npm 1.0.10.
+- `main` is the release line. From 15 December 2026 it equalled npm 1.0.10; since 16 December it also holds pull request 2 and calls itself 1.1.0, which is not published.
 - Earlier releases were published from per-version branches (`V-009`, `V109`, `V1010`) that were never merged, so `main` stayed at 0.1.8 while npm reached 1.0.10. Cut releases from `main` so this cannot recur.
 - The next version is 1.1.0, not 1.0.11: PR 2 changes defaults (see "Upgrading from 1.0.10" in its README).
 - Publishing to npm is done by a maintainer, after the merge, from `main`.
