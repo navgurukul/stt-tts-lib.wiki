@@ -82,7 +82,7 @@ The equal-loudness column is the hard case and no setting of the library changed
 **No single word was ever confirmed as an interruption: 0 of 70.** Two different causes:
 
 - With the recogniser opened at the pause, it starts in the middle of the word and returns nothing (finding 1).
-- With the recogniser open during replies on the shared stream, Chrome reported that it heard speech within 150 ms of the word beginning in 6 of 10 tries, but sent no text for it, neither in the 1.2 seconds the library waits nor after the session was stopped. A one-word answer said alone into a quiet room ("Yes.") was written down. So the word is damaged while the assistant is still talking over it, before the assistant pauses.
+- With the recogniser open during replies on the shared stream, Chrome reported that it heard speech within 150 ms of the word beginning in 5 of 10 tries, but sent no text for it, neither in the 1.2 seconds the library waits nor after the session was stopped. A one-word answer said alone into a quiet room ("Yes.") was written down. So the word is damaged while the assistant is still talking over it, before the assistant pauses.
 
 So the shared stream removes the reason not to keep the recogniser open during replies, but on this machine with these voices it does not by itself make "stop" work. **Open:** the same with a person speaking.
 
