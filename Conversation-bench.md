@@ -52,6 +52,8 @@ The [Real-room test](Real-room-test) has since checked three of the model's assu
 
 Changes to the bench itself on 16 December, after a maintainer read its code: a pause is now silence of exactly the stated length (it was 0.15 to 0.25 s longer, because a clip's own leading silence was not allowed for; each row now records `actualPauseMs`), and a turn is scored on every final transcript of its session, not only the first. The table above was measured before those two changes.
 
+One row moves with the corrected timing. "An answer about 1 s after the assistant stops" was meant to be 0.9 s. At exactly 0.9 s after the assistant's last sound the first word was lost in 5 of 14 (8 of 14 on the code before the listen-ahead fix of 16 December); at 0.3 s, 14 of 14; at about 1.0 s, 0 of 14. **Measured**, bench, computer voices. So an answer within about a second of the assistant can lose its first word, not half a second as PR 8's README first said.
+
 ## What a clean score does not show
 
 Computer voices are easy for the voice detector: clear, evenly loud, slow. On 16 December a maintainer's run with his own voice found two defects in PR 8 that this bench scored as "0 words lost": short words said with gaps lost the first ones, and a quick "yes" was mostly not delivered (see [Real-room test](Real-room-test)). Both came from the detector confirming speech late or not at all, which a computer voice does not provoke. The `short` scenario now forces one of the two cases. Read "turns delivered 14 of 14" as "the logic is right when the detector hears the speech", not as "a person will be heard".
