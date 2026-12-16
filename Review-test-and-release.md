@@ -48,6 +48,14 @@ From PR 7 on there is also `npm run bench`, the [conversation bench](Conversatio
 Pull request 2 merged on 16 December 2026. What is left: 12 (text to speech in a fresh browser), then 5, then 6, then 7 (bench), 8 (listen-ahead), 9 (echo guard), 10 (real-room test), 11 (shared microphone). Then 3, then 4.
 
 - Pull requests 3, 4, 5, 6 and 12 are based on `main`.
+- Where each stood on the evening of 16 December 2026, from what is written on the pull requests:
+  - 12: `jabid-navgurukul` reports it works on Android and on a laptop. Devices and browser versions not written down yet. Not merged.
+  - 5: "tested, LGTM" from the same maintainer. The five phone checks the pull request lists have no written results yet.
+  - 4: tested by the same maintainer with a voice on a Mac: 7 of 10 finished sentences ended by the model, Hindi 6 of 10, not run on a phone. Below the bar in the description. **Do not merge yet.**
+  - 7: `mayur-ng` ran it and read the code; his two notes on the bench are fixed on the branch.
+  - 8: the same maintainer's voice test found two defects (see [Real-room test](Real-room-test)). Fixed on the branch the same day. **Do not merge before he repeats the two tests.**
+  - 9: one false pause of about 1 s in a five-minute conversation, same maintainer. Still being tested.
+  - 6, 10, 11, 3: no test results yet.
 - Pull request 12 is small and stands alone. The maintainer who reported the failure runs the same steps on it, on a desktop browser and on a phone, before merging.
 - Pull requests 7 to 11 are stacked: 7 is based on the branch `integration/vad` (2 with 5 and 6 merged in), 8 on 7, 9 on 8, 10 on 9, 11 on 10. Once 2, 5 and 6 are in `main`, point 7 at `main`.
 - Pull request 10 adds no library code. Run it on your own machine before merging and add your numbers to [Real-room test](Real-room-test): one machine's numbers are all there is.

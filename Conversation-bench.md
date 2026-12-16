@@ -42,12 +42,19 @@ The [Real-room test](Real-room-test) has since checked three of the model's assu
 | A far voice just before the user, delivered as the user's words | not run | 0 of 4 | 0 of 4 |
 | Sentence interruptions that stopped the assistant | 6 of 6 | 6 of 6 | 6 of 6 |
 | Assistant quiet, median after the user starts | 0.37 s | 0.32 s | 0.35 s |
+| One-word answers the detector called too short (`short`, added 16 December): delivered | not run | 0 of 12 before the fix of 16 December, 12 of 12 after | not run on its own |
 | One-word interruptions ("stop", "wait") that stopped the assistant | 0 of 10 | 0 of 10 | 0 of 10 |
 | "Okay" / "right" wrongly treated as an interruption | 0 of 4 | 0 of 4 | 0 of 4 |
 | Noises that paused / stopped the assistant | 0 / 0 of 5 | same | same |
 | Self-pauses in one reply, echo at -6, -12, -20 dB | 12 to 13 each | 12 each | 0 |
 | Self-pauses in one reply, echo at -30 dB | 8 to 12 | 11 | 0 |
 | Self-pauses in one reply, echo at -40 dB | 0 | 0 | 0 |
+
+Changes to the bench itself on 16 December, after a maintainer read its code: a pause is now silence of exactly the stated length (it was 0.15 to 0.25 s longer, because a clip's own leading silence was not allowed for; each row now records `actualPauseMs`), and a turn is scored on every final transcript of its session, not only the first. The table above was measured before those two changes.
+
+## What a clean score does not show
+
+Computer voices are easy for the voice detector: clear, evenly loud, slow. On 16 December a maintainer's run with his own voice found two defects in PR 8 that this bench scored as "0 words lost": short words said with gaps lost the first ones, and a quick "yes" was mostly not delivered (see [Real-room test](Real-room-test)). Both came from the detector confirming speech late or not at all, which a computer voice does not provoke. The `short` scenario now forces one of the two cases. Read "turns delivered 14 of 14" as "the logic is right when the detector hears the speech", not as "a person will be heard".
 
 ## What it showed
 

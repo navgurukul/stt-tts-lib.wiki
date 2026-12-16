@@ -86,6 +86,31 @@ The equal-loudness column is the hard case and no setting of the library changed
 
 So the shared stream removes the reason not to keep the recogniser open during replies, but on this machine with these voices it does not by itself make "stop" work. **Open:** the same with a person speaking.
 
+## A second machine, with a person's voice (16 December 2026)
+
+Run by the maintainer `mayur-ng` and written up on pull requests 7 and 8. MacBook Pro (MacBookPro18,1), macOS 15.7.8, Chrome 159, the sample app on the branch of PR 9 (so PRs 7, 8 and 9 together), his own voice in English. A headset microphone for the short phrases; the laptop's loudspeakers and built-in microphone for the conversation.
+
+| What was said | `listenAhead: false` | `listenAhead` on (the default) |
+| --- | --- | --- |
+| "one two three four five", about 3 s apart | "one" reached the app in 0 of 5 turns; the first 1 to 1.5 s (2 to 3 words) of every turn was lost | the recogniser heard the phrase in full on 12 of 13 tries, but only 6 turns were delivered, and "one" was in 1 of them; 7 tries were never delivered |
+| "yes", ten times | 0 of 10 delivered; the detector noticed all ten (6 as speech, 4 as too short) | 2 of 10 delivered |
+| A conversation of about 5 minutes over the loudspeakers | not run | 10 of 10 turns delivered, each with its first word; none of the assistant's words in the transcript; no reply cut; one false pause of about 1 s while he was silent (the echo guard, PR 9) |
+
+All **Measured**, by hand, one person, one machine.
+
+What the listen-ahead column showed is two defects in PR 8 as it was then, both since confirmed in the code:
+
+- **Code.** A turn's first words were taken to begin 250 ms before the detector confirmed speech. The detector confirms only once 250 ms of speech has added up, which for short words with gaps between them is at the second or third word. The earlier words had already been reported by then and were cut off as "somebody else's". That is "three four five".
+- **Code**, and **Measured** in the bench. A sound the detector called too short was dropped together with the words the recogniser had for it. In the bench's `short` scenario (one-word clips, the detector's minimum raised until it calls them too short) the old code delivered 0 of 12 and the fixed code 12 of 12.
+- **Code.** While listening ahead, the log printed nothing when the detector confirmed speech and nothing when it called a sound too short. So "the detector noticed 3 of 10" in the table above is a count of turns that ended. How many of the other seven were "too short" and how many were not noticed at all is not known from that run.
+
+Both are fixed on the PR 8 branch (16 December), with a log line for each case:
+
+- A turn now starts at the first sound the detector noticed, at most 2.5 s before it confirmed speech.
+- A sound the detector calls too short is delivered as a turn when the recogniser has one to three words for it within 0.8 s. Not when the sound began while the assistant was audible, and in PR 9 not when it began within the echo's tail after the assistant's voice. So a lone "stop" over a reply still does not interrupt.
+
+**Open:** nobody has repeated the two phrase tests with a voice since. The fix is checked with unit tests and computer voices only. The bar asked for on PR 8: "one" in at least 9 of 10 turns, "yes" at least 9 of 10. Also open is the maintainer's guess that an open recogniser changes what the detector hears on a Mac: see [Open questions](Open-questions), row 15.
+
 ## What this changes
 
 - **Code, PR 11:** in `"vad"` mode on desktop the recogniser listens to the detector's stream (`stt.sharedMicrophone`, on by default, off on phones).

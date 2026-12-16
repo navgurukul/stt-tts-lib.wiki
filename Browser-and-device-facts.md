@@ -62,4 +62,9 @@ Two things follow for anyone running this:
 | One check with Pipecat Smart Turn v3.2 takes about 180 ms on a laptop. | **Measured** on a Windows laptop. |
 | A finished sentence ends the turn 0.5 to 1.0 s after speech stops, against 1.2 to 1.5 s with the silence timer. | **Measured**, synthetic voice. |
 | Accuracy was mixed: 10 of 12 finished sentences and 9 of 12 cut-off ones judged right, and it varied between runs. | **Measured**, synthetic voice. Not good enough to merge on; it needs a 20-turn run with real speech. |
+| With a person's voice in English: 7 of 10 finished sentences were ended by the model; the other 3 waited for the 3 s limit, where the plain timer ends a turn at 1.2 s. | **Measured** by `jabid-navgurukul` on a Mac laptop (model and Chrome version not given), written up on PR 4, 16 December 2026. |
+| Ten turns stopped mid-thought: none was ended early, as reported. The same write-up's conclusion says a pause is sometimes taken as a finished sentence. | **Measured**, same run. The two statements disagree; asked on PR 4. |
+| Hindi: the turn was judged right in 6 of 10. No last word was lost in either language. | **Measured**, same run. |
+| One check took 460 to 565 ms on that Mac, against about 180 ms on the Windows laptop. | **Measured**, from the log lines in that write-up. |
+| Not run on a phone: in `"vad"` mode on the phone tried, the microphone attaches and detaches continuously with a beep. | **Reported** by the same maintainer; phone and Chrome version not given. See [Open questions](Open-questions), row 1. |
 | A clip cut in the middle of a word with no silence after it is not a fair "unfinished" sample. The model leans towards "finished" as the trailing silence grows. | **Measured.** |
