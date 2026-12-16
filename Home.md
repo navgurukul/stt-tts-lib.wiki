@@ -4,12 +4,19 @@ This wiki holds what the team knows about the library, so that it lives here and
 
 ## What the library is for now
 
-Decided by the project lead on 16 December 2026: **the target is browsers on laptops and desktops.** Phones are outside it for now.
+Decided by the project lead on 16 December 2026:
 
-- A pull request does not wait for a phone check before merging. It waits for the desktop checks it lists.
-- The defaults that are off on phones (`listenAhead`, `sharedMicrophone`) stay off there, so that nothing changes for an app that runs on one.
-- Questions about phones stay in [Open questions](Open-questions), marked as not blocking.
-- Tested so far: Chrome on Windows and on a Mac. **Open:** Edge, Safari. Firefox has no speech recognition API, so the recogniser side cannot work there.
+1. **The target is Chrome on laptops and desktops.** It has to work there without rough edges before anything else.
+2. **Phones are a second track, not a gate.** Work on Android can go on alongside, so that the design does not have to be redone when phones are taken up. A pull request never waits for a phone result.
+3. Other desktop browsers (Edge, Safari, Firefox) are not a focus. Firefox has no speech recognition API, so the recogniser side cannot work there.
+
+What that means day to day:
+
+- A pull request merges on the desktop Chrome checks it lists.
+- The defaults that are off on phones (`listenAhead`, `sharedMicrophone`) stay off there, so nothing changes for an app that runs on one.
+- A change that would make phones harder later (for example, logic that only works with two microphone streams) is called out in its pull request.
+- Phone facts are still worth writing down when somebody has them: device, Chrome version, the log. They go in [Browser and device facts](Browser-and-device-facts) and [Open questions](Open-questions), marked as not blocking.
+- Tested so far: Chrome on Windows and on a Mac.
 
 ## How to read it
 
