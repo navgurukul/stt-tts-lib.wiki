@@ -2,6 +2,15 @@
 
 This wiki holds what the team knows about the library, so that it lives here and not only in one developer's head or in a chat thread. The README says how to use the package. This wiki says how it works inside, what has been measured on real browsers, how changes get reviewed and released, and what is still unknown.
 
+## What the library is for now
+
+Decided by the project lead on 16 December 2026: **the target is browsers on laptops and desktops.** Phones are outside it for now.
+
+- A pull request does not wait for a phone check before merging. It waits for the desktop checks it lists.
+- The defaults that are off on phones (`listenAhead`, `sharedMicrophone`) stay off there, so that nothing changes for an app that runs on one.
+- Questions about phones stay in [Open questions](Open-questions), marked as not blocking.
+- Tested so far: Chrome on Windows and on a Mac. **Open:** Edge, Safari. Firefox has no speech recognition API, so the recogniser side cannot work there.
+
 ## How to read it
 
 Every statement here carries one of three labels.

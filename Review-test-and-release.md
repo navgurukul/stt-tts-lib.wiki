@@ -49,14 +49,14 @@ Pull request 2 merged on 16 December 2026. What is left: 12 (text to speech in a
 
 - Pull requests 3, 4, 5, 6 and 12 are based on `main`.
 - Where each stood on the evening of 16 December 2026, from what is written on the pull requests:
-  - 12: `jabid-navgurukul` reports it works on Android and on a laptop. Devices and browser versions not written down yet. Not merged.
-  - 5: "tested, LGTM" from the same maintainer. The five phone checks the pull request lists have no written results yet.
-  - 4: tested by the same maintainer with a voice on a Mac: 7 of 10 finished sentences ended by the model, Hindi 6 of 10, not run on a phone. Below the bar in the description. **Do not merge yet.**
+  - 12: `jabid-navgurukul` reports it works on Android and on a laptop. The laptop's browser and version are not written down yet; that is all it still needs. Not merged.
+  - 5: "tested, LGTM" from the same maintainer. The five checks the pull request lists have no written results yet. With the target now desktop, they are to be run on a laptop.
+  - 4: tested by the same maintainer with a voice on a Mac: 7 of 10 finished sentences ended by the model, Hindi 6 of 10. Below the bar in the description. **Do not merge yet.**
   - 7: `mayur-ng` ran it and read the code; his two notes on the bench are fixed on the branch.
   - 8: the same maintainer's voice test found two defects (see [Real-room test](Real-room-test)). Fixed on the branch the same day. **Do not merge before he repeats the two tests.**
   - 9: one false pause of about 1 s in a five-minute conversation, same maintainer. Still being tested.
   - 6, 10, 11, 3: no test results yet.
-- Pull request 12 is small and stands alone. The maintainer who reported the failure runs the same steps on it, on a desktop browser and on a phone, before merging.
+- Pull request 12 is small and stands alone. The maintainer who reported the failure runs the same steps on it on a desktop browser before merging.
 - Pull requests 7 to 11 are stacked: 7 is based on the branch `integration/vad` (2 with 5 and 6 merged in), 8 on 7, 9 on 8, 10 on 9, 11 on 10. Once 2, 5 and 6 are in `main`, point 7 at `main`.
 - Pull request 10 adds no library code. Run it on your own machine before merging and add your numbers to [Real-room test](Real-room-test): one machine's numbers are all there is.
 - Pull request 11 does not merge until somebody has run its four checks with their own voice (they are listed on the pull request). It also contradicts the reason pull request 3 keeps its managed microphone to on-device sessions; see [Browser and device facts](Browser-and-device-facts). Settle that before merging 3.
