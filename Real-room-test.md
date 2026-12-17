@@ -109,7 +109,52 @@ Both are fixed on the PR 8 branch (16 December), with a log line for each case:
 - A turn now starts at the first sound the detector noticed, at most 2.5 s before it confirmed speech.
 - A sound the detector calls too short is delivered as a turn when the recogniser has one to three words for it within 0.8 s. Not when the sound began while the assistant was audible, and in PR 9 not when it began within the echo's tail after the assistant's voice. So a lone "stop" over a reply still does not interrupt.
 
-**Open:** nobody has repeated the two phrase tests with a voice since. The fix is checked with unit tests and computer voices only. The bar asked for on PR 8: "one" in at least 9 of 10 turns, "yes" at least 9 of 10. Also open is the maintainer's guess that an open recogniser changes what the detector hears on a Mac: see [Open questions](Open-questions), row 15.
+The bar asked for on PR 8: "one" in at least 9 of 10 turns, "yes" at least 9 of 10.
+
+## The rerun (17 December 2026)
+
+The same maintainer, the same Mac, Chrome 159 and headset, his own voice. The sample app with no API key, so the assistant stays silent; filler words off; `listenAhead` at its default. PR 8 at `ea992fe`, PR 11 at `b0a4e86`. Tries were counted from the log. "Silence" is the time from the end of one turn to the start of the next try. Written up on pull request 8.
+
+| # | Build | Said | Silence between tries | Result |
+| --- | --- | --- | --- | --- |
+| 1 | PR 8 | "one two three four five" | 5 to 7 s | "one" in **1 of 10**, the whole sentence in 0 of 10 |
+| 2 | PR 8 | "yes" | 2 to 3 s | **9 of 10** |
+| 3 | PR 11 | "one two three four five" | 1 to 3 s | 10 of 10 |
+| 4 | PR 11 | "yes" | about 2 s | **7 of 10** |
+| 5 | PR 11, `sharedMicrophone: false` | "one two three four five" | 1 to 2 s | 8 of 10 |
+| 6 | PR 8 | "one two three four five" | about 1 s | 10 of 10 |
+| 7 | PR 11 | "one two three four five" | 2 to 3 s | 10 of 10 |
+| 8 | PR 11 | "one two three four five" | 4 to 9 s | 14 of 14 |
+
+All **Measured**, by hand, one person, one machine, one session.
+
+Against the bar: on PR 8 "yes" passes; "one" failed in run 1 and passed in run 6. On PR 11 "one" was 34 of 34 and "yes" 7 of 10.
+
+**Measured, from the log of run 1.** The voice detector heard him badly in that run and in no other: it called 5 of the 10 sentences "too short", which no other sentence run did once. The recogniser heard "one" in 9 of 10 tries. **Open:** why. The maintainer's first guess, two microphone streams, does not fit run 6 (same code, 10 of 10) and his second, long silences, does not fit run 8 (PR 11, long silences, 14 of 14). Run 1 was the first of the session, and the recogniser had silently restarted just before the first try. He withdrew the guess that an open recogniser changes what the detector hears.
+
+What run 1 showed in PR 8's code, all three **Code**, confirmed by reading it against his log:
+
+1. **A first word reported before the detector noticed any sound was dropped.** In most tries the recogniser reported "One" before the detector's first frame of speech. The turn was taken to begin at that frame, so "One" was cut off as somebody else's.
+2. **A turn taken from a "too short" sound was ended at once.** With the detector deaf to most of the sentence, the short-word rule of 16 December took the first one to three words as a turn and closed it while he was still speaking. One sentence became two turns ("One", then "Four five"), and one lost its end.
+3. **A last word could be dropped.** The turn's text was sent the moment the detector ended the turn. In one try Chrome had settled "Two" and was about to report "three" as its next result; in another "five" had not been reported yet. What the browser reports after it has been told to stop was thrown away.
+
+Fixed on the PR 8 branch on 17 December (`e4d5be6`, `5b491c0`), and merged into PRs 9 (`0f99649`), 10 (`a1bb362`) and 11 (`8c2c997`):
+
+1. A turn the detector has confirmed also takes the words the recogniser reported up to one pause (`vad.minSilenceMs`, 1.2 s by default) before the detector's first sound; 2.5 s in all at most. Only a new utterance counts: where the recogniser was adding words less than 0.5 s before the first early word, they carry on somebody else's sentence and are left out. Without that rule the bench delivered the end of a far voice's sentence at the start of the user's turn, 4 of 4; with it, 0 of 4 (**Measured**, bench). The cost that is left: a short remark by somebody else that begins and ends in the last 1.2 s before the user speaks is taken as the start of the turn. A new log line says each time early words were taken, and how many milliseconds early. With `listenAhead: "always"` (PR 9) no early words are taken, because there they may be the assistant's own. The 1.2 s and the 0.5 s were reasoned, not measured.
+2. A turn taken from a "too short" sound ends when the recogniser has reported no new word for 0.8 s. If the detector confirms speech meanwhile, it is one turn and the detector ends it. A lone "yes" whose word was reported 0.8 s or more before the detector gave up is still delivered at once.
+3. The end of a turn waits for the browser to close the recognition session, at most 0.6 s, before `onFinalTranscript`. On one Windows laptop Chrome took 85 to 250 ms to close a session ([Browser and device facts](Browser-and-device-facts)), so that is the delay this adds to every turn. A new log line gives the time for each turn and says whether the last result changed the text.
+
+On PR 11 the merge needed two changes of its own (**Code**, with tests): a session the library stopped at the end of a turn is not counted as one the browser closed early on the shared stream (two of those take the recogniser off the shared stream), and the copy of the microphone track is still released if the browser never reports the end.
+
+On the [conversation bench](Conversation-bench), old code against new on the same night (**Measured**, computer voices): turns delivered 14 of 14 and no words lost, both; one-word answers the detector called too short 12 of 12, both; end of turn 1343 ms before, 1508 ms after (fix 3: the bench's recogniser takes 150 ms to close); first word lost in an answer 0.9 s after the assistant, 5 of 14 twice before, and 6, 6 and 7 of 14 after. That last case sits on a timing edge (the same clip flips between two runs of the same code) and no path was found by which the change could move it, but a difference of one or two in 14 is not ruled out as real.
+
+**Not fixed by these, and Open:**
+
+- A sentence of more than three words that the detector calls "too short" is still dropped whole, as a faint or far voice. That is the right call when the detector is right and the wrong one in a run like run 1. The cure is the detector hearing the speaker, which is the open question above.
+- On PR 11, 2 of the 3 lost "yes" ended with no result from the recogniser at all. Fix 3 delivers such a word if the browser reports it after the stop. Whether it does is not known.
+- On PR 8 the tenth "yes" was settled by the recogniser but the detector never noticed a sound, so no turn began. The log line for that case was held back in a run of quick answers; it now prints.
+
+**Open:** nobody has repeated any of this with a voice since the fix. It is checked with unit tests (the three cases above replayed from his log) and the simulated bench only. Before PR 8 merges: runs 1 and 2 again on the new branch, with long silences, and the counts of the new log lines.
 
 ## What this changes
 
