@@ -86,6 +86,8 @@ The equal-loudness column is the hard case and no setting of the library changed
 
 So the shared stream removes the reason not to keep the recogniser open during replies, but on this machine with these voices it does not by itself make "stop" work. **Open:** the same with a person speaking.
 
+**A person's voice, 18 December 2026** (**Measured** by `jabid-navgurukul`, PR 6 alone, so the recogniser opens at the pause; Mac M1, Chrome 153, built-in speakers and microphone). "stop", "no" and "ruko", ten times each, said clearly over the assistant: stopped it 0 of 30; paused it and it carried on 17 of 30; no reaction 13 of 30. "hmm" and "achha", five times each: stopped it 0 of 10, paused 7, no reaction 3. So with a person the first cause above holds as well, and there is a third: in 13 of 30 tries the voice detector did not report a clearly spoken word while the loudspeakers were playing. Why is not known. The browser's echo cancellation thinning the voice is a guess; the same ten tries with a headset would test it. Not yet tried with a person: the recogniser open during replies (PR 9 and PR 11).
+
 ## A second machine, with a person's voice (16 December 2026)
 
 Run by the maintainer `mayur-ng` and written up on pull requests 7 and 8. MacBook Pro (MacBookPro18,1), macOS 15.7.8, Chrome 159, the sample app on the branch of PR 9 (so PRs 7, 8 and 9 together), his own voice in English. A headset microphone for the short phrases; the laptop's loudspeakers and built-in microphone for the conversation.

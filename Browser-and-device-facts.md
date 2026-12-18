@@ -27,6 +27,7 @@ What the browser, the voice detector and the runtime actually do. Each entry say
 | With `minSpeechMs` at 400 (the 1.0.10 default) a lone "no", "stop" or "wait" is never reported as speech. | **Measured**, synthetic voice. PR 6 lowers the default to 250 in a conversation. |
 | After the microphone is refused once, `vad-web` goes to an errored state and every later start does nothing, silently. | **Measured**, Chrome, old and new code side by side. Fixed in PR 5. |
 | Pressing stop while the permission prompt is open left the microphone on. | **Measured**, same way. Fixed in PR 5. |
+| Once the user has chosen Block, Chrome refuses the microphone at once and does not ask again; no page can make it ask. When the permission is allowed again, the same page gets the microphone without a reload. | **Measured**, Chrome 159 with Chrome's fake microphone, the permission changed from outside the page (19 December). A maintainer saw the first half by hand on a Mac with Chrome 153; the second half has not been checked by hand. An app has to tell the user where the setting is; the sample app does so in PR 5. |
 
 Not yet measured with a person speaking: all three rows above.
 
