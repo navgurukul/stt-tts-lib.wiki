@@ -120,3 +120,20 @@ Two things to take from this:
 
 The bench now prints a second score line, "one-word interruptions that stopped it only after it had carried on", for the late-word case.
 
+### The assistant's own stop word (second commit, 20 December 2026)
+
+A reply can contain a stop word of its own ("No.", "Wait."). Where the recogniser hears the loudspeaker and the echo guard cannot tell whose voice it was, the first commit took that word for the user's. The second commit (`a02410f`) has the audio player remember the words of the clips it plays, and ignores a lone stop word that the assistant said itself in the last 3 s when the guard cannot tell.
+
+**Measured** with a new bench case, `own-word`: the reply begins with "Stop.", "Wait.", "No." or "Pause.", nobody speaks, and the recogniser is set to hear the loudspeaker. `--only=own-word --stt='{"listenAhead":"always"}'`, first commit (`b1d2fee`) against second:
+
+| Run | First commit | Second commit |
+| --- | --- | --- |
+| Echo guard off (`--sts='{"echoGuard":false}'`): the assistant stopped itself | 4 of 4 | 0 of 4 |
+| Echo guard on, echo at -12 dB: stopped itself | 0 of 4 | 0 of 4 |
+| Echo guard on, echo at -30 dB: stopped itself | 5 of 12 | 5 of 12 |
+| Late-word run from the table above, repeated: one-word interruptions | 4 of 5 | 4 of 5 |
+
+- With the guard on, the stop word was ignored by the loudness check before and after: the own-words check matters where the guard is off or cannot tell.
+- **The -30 dB row is an older weakness, not the stop word.** The log shows the stop word ignored, and then "[Echo guard] The user is speaking": at a faint echo the guard sometimes takes the echo for a voice, the reply is paused, the recogniser's words (the assistant's own) confirm an interruption. Same rate before and after. Not fixed. It varies from run to run, so one run of four says little: repeat it.
+- **Reasoned, not measured:** the 3 s window, and the list of words a recogniser writes the same way ("know" for "no", "weight" for "wait").
+
