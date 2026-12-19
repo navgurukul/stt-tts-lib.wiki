@@ -1,0 +1,83 @@
+# Start here: picking up the project
+
+This page is for somebody taking the project over. It takes about 15 minutes to read. It says what the library is for, where it stands on 19 December 2026, what the job is, and the things that are easy to get wrong. The other pages hold the detail and the evidence.
+
+## The goal, in one paragraph
+
+`speech-to-speech` is an npm package that lets a web app hold a spoken conversation: it listens (Chrome's speech recogniser), knows when the person started and stopped talking (a voice detector, "VAD"), and speaks the reply (Piper text to speech, in the browser). The goal set for this round of work: **the voice-detection flow works without rough edges, and a person can interrupt the assistant and talk to it like a normal human conversation.** The target is Chrome on laptops and desktops. Phones are a second track and never hold up a merge.
+
+## Where it stands
+
+- `main` is npm 1.0.10 plus pull requests 2 and 12. It calls itself 1.1.0. **1.1.0 is not published.**
+- Nine pull requests are open, 3 to 11. All pass CI. None is merged because each needs a person to test it with a real voice and then merge it.
+- The work is not blocked by code. It is blocked by people's time: testing by voice, reading the change, merging.
+
+| PR | Branch | What it does | State on 19 December |
+| --- | --- | --- | --- |
+| 5 | `fix/vad-lifecycle` | The voice detector starts, stops and fails safely; microphone errors reach the app | Tested by voice. **Ready to merge.** |
+| 6 | `fix/barge-in` | Interruptions: Hindi words count, the old reply's audio is dropped | Tested by voice. **Ready to merge.** |
+| 7 | `test/conversation-bench` | `npm run bench`: a repeatable test with computer voices | Reviewed. Merges after 5 and 6. |
+| 8 | `feat/listen-ahead` | The recogniser opens before the detector is sure, so first words are not lost | Voice test: quick "yes" 9 of 10, five-word sentence with long gaps 5 of 10. **Below the bar on its own.** See below. |
+| 9 | `feat/echo-guard` | Stops the assistant pausing at its own voice from the loudspeaker | Voice test: no false pauses in 17 replies. Sentence interruptions 11 of 11. |
+| 10 | `test/room-bench` | `npm run bench:room`: the same test on a real microphone and loudspeakers | Run on a Windows laptop and a Mac. No library code. |
+| 11 | `feat/shared-microphone` | The recogniser listens on the detector's microphone stream, not its own | Voice test: "yes" 9 of 10, five-word sentence 7 of 10. **One bug found, being fixed** (below). |
+| 3 | `feat/on-device-recognition` | Optional on-device recognition | One small voice test. After the stack. |
+| 4 | `feat/smart-turn` | Optional model that decides when a sentence is finished | Voice test below the bar (7 of 10). **Do not merge yet.** |
+
+Pull requests 7 to 11 are stacked: each is based on the one before. 5 and 6 merge first (either order; the second one conflicts in `README.md` only, keep both blocks). Then 7, 8, 9, 10, 11. Then 3, then 4. [Review, test and release](Review-test-and-release) has the full order and the reasons.
+
+## What the job is
+
+1. **Test with your own voice.** The automated tests and the bench use a stand-in recogniser or computer voices. They cannot show what a person's voice does, and twice already a clean bench hid a real loss of words. Each pull request lists its checks. Run them in real Google Chrome and paste what you saw: device, Chrome version, headset or loudspeakers, the counts, and the log lines.
+2. **Read a change well enough to own it, then merge it.** The author of a pull request does not merge it. After the merge, a bug in that code is yours to explain.
+3. **Report bugs with the log.** A bug report with the log lines and a count ("3 of 21 stops") gets fixed the same day. "It sometimes fails" does not.
+4. **Keep this wiki true.** Anything you measure goes here with the browser, the input and the date.
+5. **Publishing 1.1.0 to npm** happens last, from `main`, by a maintainer.
+
+## Your first hour
+
+```
+git clone git@github.com:navgurukul/stt-tts-lib.git
+cd stt-tts-lib
+npm install
+npm run lint && npm test && npm run build
+cd sample-consumer
+npm install
+npm run speech-to-speech   # builds the library and installs it into the sample app
+npm run dev
+```
+
+Open the address it prints in **Google Chrome itself**, allow the microphone, and hold a conversation in the speech-to-speech tab. The log panel on the page is what you paste into a pull request. Then check out `feat/shared-microphone` (pull request 11, the top of the stack, which contains everything in 5 to 10), repeat `npm run speech-to-speech`, and hold the same conversation. The difference you notice is what the stack is for.
+
+Then read, in this order: [How it works](How-it-works), [Real-room test](Real-room-test), [Open questions](Open-questions).
+
+## Ten things that are easy to get wrong
+
+1. **A recogniser opened in the middle of speech returns nothing.** Chrome's recogniser takes 150 to 250 ms to start and drops what was said before. That is why turns lost their first word, and why pull request 8 ("listen-ahead") opens it early.
+2. **Chrome's recogniser and the voice detector disagree.** The recogniser can return a whole sentence that the detector never noticed, and the detector can fire on a sound that has no words. Most of the conversation layer is rules for which one to believe. Words the detector did not confirm are treated as a far voice and dropped, on purpose.
+3. **Two microphone streams behave differently from one.** By default the recogniser opens its own microphone and the detector opens another. On the recogniser's own stream Chrome wrote down the assistant's words from the loudspeaker (8 of 10 runs); on the detector's stream it did not (0 of 7). Pull request 11 gives the recogniser the detector's stream.
+4. **"Final" does not mean the person finished.** Chrome marks single words final in the middle of a sentence.
+5. **The browser already removes 20 to 29 dB of the assistant's echo.** On the machines tried, the assistant did not pause at its own voice even with the echo guard off. The guard is a safety net, not the main defence.
+6. **A single word does not interrupt the assistant.** "Stop", "no", "ruko" stopped it 0 of 30 times with a person's voice and 0 of 70 with computer voices. A sentence does interrupt it (11 of 11). This is the biggest gap against the goal, and it is **on hold until the open pull requests merge**. The newest lead is in [Open questions](Open-questions): on the shared stream with `listenAhead: "always"`, the recogniser did hear "stop" cleanly every time.
+7. **Chrome sometimes never ends a recogniser session.** Seen on pull request 11's shared stream: 3 of 21 stops, and once the recogniser stayed deaf for about a minute. The fix is in progress on that branch.
+8. **After a person blocks the microphone, Chrome never asks again.** The app has to tell them to allow it from the address bar. No reload is needed afterwards.
+9. **The embedded browser in a desktop tool cannot reach Google's speech service.** Recognition can only be tested in real Chrome.
+10. **After the `onnxruntime-web` version changes, clear the site data once**, or the detector fails with "no available backend found".
+
+## How pull request 8 is judged
+
+Pull request 8 on its own fails the five-word test when the gaps are long (5 of 10): on the Mac, the detector on its own microphone stream misses whole sentences that the recogniser heard. On pull request 11, which shares one stream, the detector missed 1 of 10. So the stack is judged at pull request 11: 8 to 11 merge together once 11 passes 9 of 10 on both runs. Two of 11's three losses on 19 December were the bug in point 7.
+
+## The labels
+
+Every statement in this wiki is **Code** (read in the source), **Measured** (seen in a browser, with which browser and when) or **Open** (said or likely, not checked). Do not build on an Open item. When you measure one, move it up.
+
+## Next steps, in order
+
+1. Merge pull requests 5 and 6.
+2. Rerun the two voice tests on pull request 11 after the fix for point 7 (ten quick "yes" answers; ten five-word sentences with 3 to 7 s gaps, first thing in a fresh tab). Bar: 9 of 10 each.
+3. Merge 7 to 11.
+4. Unplug or switch the microphone in the middle of a conversation on pull request 11. Not yet tried by anyone.
+5. Decide how one-word interruptions get built ([Open questions](Open-questions), row 2), then build and test it.
+6. Pull requests 3 and 4.
+7. Publish 1.1.0.

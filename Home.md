@@ -32,6 +32,7 @@ If you learn something by testing, add it with the same detail. If you find an e
 
 ## Pages
 
+- [Start here](Start-here): for somebody picking the project up. The goal, where each pull request stands, what the job is, and ten things that are easy to get wrong.
 - [How it works](How-it-works): the three hooks, the two listening modes, restarts, interruptions, the audio queue.
 - [Browser and device facts](Browser-and-device-facts): what Chrome's recogniser, the voice detector and the runtime actually do.
 - [Conversation bench](Conversation-bench): a repeatable test of turns, pauses, interruptions, noise and echo, and what it has shown.
