@@ -20,7 +20,7 @@ This page is for somebody taking the project over. It takes about 15 minutes to 
 | 8 | `feat/listen-ahead` | The recogniser opens before the detector is sure, so first words are not lost | Voice test: quick "yes" 9 of 10, five-word sentence with long gaps 5 of 10. **Below the bar on its own.** See below. |
 | 9 | `feat/echo-guard` | Stops the assistant pausing at its own voice from the loudspeaker | Voice test: no false pauses in 17 replies. Sentence interruptions 11 of 11. |
 | 10 | `test/room-bench` | `npm run bench:room`: the same test on a real microphone and loudspeakers | Run on a Windows laptop and a Mac. No library code. |
-| 11 | `feat/shared-microphone` | The recogniser listens on the detector's microphone stream, not its own | Voice test: "yes" 9 of 10, five-word sentence 7 of 10. **One bug found, being fixed** (below). |
+| 11 | `feat/shared-microphone` | The recogniser listens on the detector's microphone stream, not its own | Voice test: "yes" 9 of 10, five-word sentence 7 of 10. **One bug found and fixed the same day** (point 7 below); needs one more voice run. |
 | 3 | `feat/on-device-recognition` | Optional on-device recognition | One small voice test. After the stack. |
 | 4 | `feat/smart-turn` | Optional model that decides when a sentence is finished | Voice test below the bar (7 of 10). **Do not merge yet.** |
 
@@ -59,7 +59,7 @@ Then read, in this order: [How it works](How-it-works), [Real-room test](Real-ro
 4. **"Final" does not mean the person finished.** Chrome marks single words final in the middle of a sentence.
 5. **The browser already removes 20 to 29 dB of the assistant's echo.** On the machines tried, the assistant did not pause at its own voice even with the echo guard off. The guard is a safety net, not the main defence.
 6. **A single word does not interrupt the assistant.** "Stop", "no", "ruko" stopped it 0 of 30 times with a person's voice and 0 of 70 with computer voices. A sentence does interrupt it (11 of 11). This is the biggest gap against the goal, and it is **on hold until the open pull requests merge**. The newest lead is in [Open questions](Open-questions): on the shared stream with `listenAhead: "always"`, the recogniser did hear "stop" cleanly every time.
-7. **Chrome sometimes never ends a recogniser session.** Seen on pull request 11's shared stream: 3 of 21 stops, and once the recogniser stayed deaf for about a minute. The fix is in progress on that branch.
+7. **Chrome sometimes never ends a recogniser session.** Seen on pull request 11's shared stream: 3 of 21 stops, and once the recogniser stayed deaf for about a minute. Fixed on that branch in `63195e2`: the library aborts such a session and, if that does not help, replaces the recogniser. Checked with unit tests only; nobody has seen it in a browser yet ([Open questions](Open-questions), row 17).
 8. **After a person blocks the microphone, Chrome never asks again.** The app has to tell them to allow it from the address bar. No reload is needed afterwards.
 9. **The embedded browser in a desktop tool cannot reach Google's speech service.** Recognition can only be tested in real Chrome.
 10. **After the `onnxruntime-web` version changes, clear the site data once**, or the detector fails with "no available backend found".
@@ -75,7 +75,7 @@ Every statement in this wiki is **Code** (read in the source), **Measured** (see
 ## Next steps, in order
 
 1. Merge pull requests 5 and 6.
-2. Rerun the two voice tests on pull request 11 after the fix for point 7 (ten quick "yes" answers; ten five-word sentences with 3 to 7 s gaps, first thing in a fresh tab). Bar: 9 of 10 each.
+2. Rerun the two voice tests on pull request 11 at `63195e2` or later (ten quick "yes" answers; ten five-word sentences with 3 to 7 s gaps, first thing in a fresh tab). Bar: 9 of 10 each.
 3. Merge 7 to 11.
 4. Unplug or switch the microphone in the middle of a conversation on pull request 11. Not yet tried by anyone.
 5. Decide how one-word interruptions get built ([Open questions](Open-questions), row 2), then build and test it.

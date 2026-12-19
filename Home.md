@@ -40,7 +40,7 @@ If you learn something by testing, add it with the same detail. If you find an e
 - [Review, test and release](Review-test-and-release): who merges, what must be tested by hand, how a release is cut.
 - [Open questions](Open-questions): what nobody has verified yet.
 
-## Where things stand (17 December 2026)
+## Where things stand (19 December 2026)
 
 - Pull request 2 merged into `main` on 16 December 2026, after a maintainer re-ran the Android repeated-words case on an emulator. Pull request 12 followed the same evening. `main` is now 1.0.10 plus pull requests 2 and 12. It calls itself 1.1.0 and is not published: npm still serves 1.0.10.
 - Pull requests 3 to 11 are open. Until they merge, anything this wiki says about them is marked "in PR n". Where a page says "in PR 2" or "in PR 12", read "in `main`".
@@ -48,4 +48,5 @@ If you learn something by testing, add it with the same detail. If you find an e
 - Pull requests 3, 4, 5 and 6 are based on `main`. Pull requests 7 to 11 (the bench, listen-ahead, the echo guard, the real-room test, the shared microphone) are stacked on 2 + 5 + 6. See [Review, test and release](Review-test-and-release) for the order.
 - A maintainer's test with his own voice on a Mac (16 December) found that PR 8 lost the first of several short words and most quick one-word answers. Both were fixed that day. His rerun on 17 December passed "yes" (9 of 10) and failed "one" in one run of two on PR 8, and found three more defects, fixed the same day: a first word the detector missed was dropped, a turn taken from a short sound was cut off while he was still speaking, and a last word reported after the stop was lost. No one has checked these fixes with a voice yet. See [Real-room test](Real-room-test).
 - Pull requests 5 and 6 have a maintainer's written results (18 December) and are ready to merge. On 6, a single word said over the assistant stopped it 0 of 30 times with his own voice, the same as with computer voices. See [Review, test and release](Review-test-and-release).
+- 19 December: a maintainer reran the voice tests and ran pull requests 9, 10 and 11 on a Mac. Pull request 11 (one shared microphone stream) is where the stack is judged: 9 of 10 and 7 of 10, with one bug found and fixed the same day (Chrome sometimes never ends a recognition session). It needs one more run. See [Real-room test](Real-room-test) and [Start here](Start-here).
 - The real-room test (16 December) measured the library on a real microphone and loudspeakers for the first time. Short version: listen-ahead is needed and works; the browser's echo cancellation does most of the echo guard's job on the one machine tried; Chrome's recogniser hears the loudspeaker unless given the detector's stream; and no single word said over the assistant has yet interrupted it. See [Real-room test](Real-room-test).

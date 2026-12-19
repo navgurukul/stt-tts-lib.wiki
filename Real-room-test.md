@@ -158,6 +158,44 @@ On the [conversation bench](Conversation-bench), old code against new on the sam
 
 **Open:** nobody has repeated any of this with a voice since the fix. It is checked with unit tests (the three cases above replayed from his log) and the simulated bench only. Before PR 8 merges: runs 1 and 2 again on the new branch, with long silences, and the counts of the new log lines.
 
+## A person's voice again, and a first Mac run of the bench (19 December 2026)
+
+The same maintainer, MacBook Pro (M1 Pro), macOS 15.7, Chrome 159. All of this is **Measured** by him; the numbers and logs are in his comments on pull requests 8, 9, 10 and 11.
+
+**The two voice tests on the new heads** (same headset as 17 December; run 1 first thing in a fresh tab with 3 to 7 s between tries, run 2 right after with 3 to 5 s):
+
+| | PR 8 run 1 (five words) | PR 8 run 2 ("yes") | PR 11 run 1 (five words) | PR 11 run 2 ("yes") |
+| --- | --- | --- | --- | --- |
+| Delivered whole | 5 of 10 | 9 of 10 | 7 of 10 | 9 of 10 |
+| Sentences the detector missed or called too short | 5 | 0 | 1 | 1 |
+| Stops where Chrome had not closed the session after 600 ms | 0 of 5 | 0 of 9 | 2 | 1 |
+| Silent restarts | 0 | 1, after the run | 0 | 0 |
+
+- The three fixes of 17 December hold: every try the detector caught was delivered whole, a first word that came before the detector was kept, and no last word was lost.
+- PR 8 on its own still fails the five-word run, and not because of restarts. The detector on its own stream missed whole sentences that the recogniser heard. With one shared stream (PR 11) it missed 1 of 10. Pull requests 8 to 11 are therefore judged together, on PR 11.
+- New on PR 11: Chrome sometimes does not end a session. After each of the 3 such stops the next try went wrong, and once the recogniser heard nothing for about a minute after a confirmed interruption. Fixed on the branch in `63195e2` (abort, then replace the recogniser); not yet seen in a browser. See [Open questions](Open-questions), row 17.
+
+**Echo guard (PR 9), built-in microphone and speakers:** the assistant did not pause at its own voice in 17 replies, with the guard off (10) or on (7). Sentence interruptions stopped it 11 of 11 times (7 at normal volume, 4 at full volume); each lost its first one or two words, because in the default mode the recogniser opens after the pause. With headphones, 1 of 3. With a podcast playing from the same speakers the person's interruptions got through 0 of 3 or 4 times and the podcast caused one false interruption and three false turns.
+
+**`listenAhead: "always"`:** on the recogniser's own microphone it wrote down every reply of the assistant; none became a turn while nobody spoke, but on interruptions the assistant's words leaked into the person's turn in at least 4 of 6. On the shared microphone (PR 11) the same test gave 4 of 4 interruptions with none of the assistant's words.
+
+**One word:** "stop" never stopped the assistant (about 5 tries with `"always"`, 1 with the default, 0 of 15 in the bench), although on the shared stream the recogniser wrote "Stop" each time. See [Open questions](Open-questions), row 2.
+
+**The room bench on the Mac** (`npm run bench:room -- --yes --voices=m` on PR 11's head, built-in microphone, built-in speakers at 69%, quiet room, 27 clips made with macOS `say`):
+
+| | This Mac | The Windows laptop |
+| --- | --- | --- |
+| Echo removed by the browser | 20.7 dB | 23 to 29 dB |
+| `start()` to audio captured, `stop()` to `end` (median) | 211 ms, 139 ms | about 150 ms, 85 to 250 ms |
+| Turns delivered, listen-ahead off / on | 4 of 7 / 7 of 7 | 0 to 1 of 7 / 6 of 7 |
+| First word lost, off / on | 7 of 7 / 0 of 7 | 14 of 14 / 2 of 14 |
+| Words lost with listen-ahead on | 0 of 48 | 25 of 96 |
+| Self-pauses with nobody speaking | 0 | 1 in one of three settings |
+| Recogniser wrote the assistant's words, own microphone / shared stream | 0 of 3 / 0 of 3 | 8 of 10 / 0 of 7 |
+| One-word stops confirmed | 0 of 15 | 0 |
+
+Chrome stopping partway through long sentences, seen on Windows, did not happen on the Mac. The "own microphone 0 of 3" on the Mac does not match his real conversations, where the recogniser wrote down every reply, so that check cannot be trusted as a negative on macOS ([Open questions](Open-questions), row 19).
+
 ## What this changes
 
 - **Code, PR 11:** in `"vad"` mode on desktop the recogniser listens to the detector's stream (`stt.sharedMicrophone`, on by default, off on phones).
