@@ -190,7 +190,7 @@ The same maintainer, MacBook Pro (M1 Pro), macOS 15.7, Chrome 159. All of this i
 | Turns delivered, listen-ahead off / on | 4 of 7 / 7 of 7 | 0 to 1 of 7 / 6 of 7 |
 | First word lost, off / on | 7 of 7 / 0 of 7 | 14 of 14 / 2 of 14 |
 | Words lost with listen-ahead on | 0 of 48 | 25 of 96 |
-| Self-pauses with nobody speaking | 0 | 1 in one of three settings |
+| Self-pauses with nobody speaking | 0 in each setting | 0 or 1 per run |
 | Recogniser wrote the assistant's words, own microphone / shared stream | 0 of 3 / 0 of 3 | 8 of 10 / 0 of 7 |
 | One-word stops confirmed | 0 of 15 | 0 |
 
