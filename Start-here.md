@@ -78,6 +78,6 @@ Every statement in this wiki is **Code** (read in the source), **Measured** (see
 2. Rerun the two voice tests on pull request 11 at `63195e2` or later (ten quick "yes" answers; ten five-word sentences with 3 to 7 s gaps, first thing in a fresh tab). Bar: 9 of 10 each.
 3. Merge 7 to 11.
 4. Unplug or switch the microphone in the middle of a conversation on pull request 11. Not yet tried by anyone.
-5. Decide how one-word interruptions get built ([Open questions](Open-questions), row 2), then build and test it.
+5. One-word interruptions: a draft is up as pull request 13, on top of 11 ([Open questions](Open-questions), row 2; numbers on [Conversation bench](Conversation-bench)). It is checked with unit tests and the bench only. It needs one live run with a microphone before it is reviewed, and it is not to be reviewed or merged before 7 to 11 are in.
 6. Pull requests 3 and 4.
 7. Publish 1.1.0.

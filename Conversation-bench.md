@@ -97,3 +97,26 @@ What this shows:
 - The quick answer right after the assistant stops (under 600 ms) is the weakest row for both voices: about half are delivered and each loses its first word.
 
 **Trim recordings before using them.** The bench finds the speech in a clip with a fixed loudness threshold (10 ms windows louder than 0.01). A recording with room noise, and a second of it before the person speaks, is placed wrongly: the first run on the untrimmed clips put every word about a second early and reported pauses cut off and interruptions noticed late that were not real. Cut each clip to about 100 ms before the speech and 200 ms after it, or the numbers mean nothing. A threshold relative to the clip's own noise would remove the need; not done yet.
+
+## One-word interruptions: the draft in pull request 13 (19 December 2026)
+
+Draft pull request 13 (on top of 11) takes a single stop word from the recogniser alone when `listenAhead` is `"always"`, and no longer restarts the recogniser after a pause that was not an interruption. **Measured** with the bench, headless Chrome 159 on Windows, the maintainer's recorded English clips (5 stop-word clips), `--stt='{"listenAhead":"always"}'`, before (`63195e2`) and after (`b1d2fee`):
+
+| Run | Before | After |
+| --- | --- | --- |
+| Words reported 0.3 s after they are said (the model's default): one-word interruptions | 5 of 5 | 5 of 5 |
+| Words reported 1.8 s late (`--model='{"resultLagMs":1800}'`): one-word interruptions | 0 of 5 | 4 of 5, each after the reply had carried on for a moment; the fifth clip is "hold on", two words |
+| Sentence interruptions, both timings | 3 of 3 | 3 of 3 |
+| "okay" taken as an interruption | 0 of 1 | 0 of 1 |
+| Noises that stopped the assistant | 0 of 5 | 0 of 5 |
+| Echo at -6 to -40 dB: the assistant interrupting itself | 0 | 0 |
+| Worst case (`hearsAssistant`, echo at -12 dB): noises that stopped the assistant | 4 of 5 | 4 of 5 |
+| Worst case: "okay" taken as an interruption | 1 of 1 | 1 of 1 |
+
+Two things to take from this:
+
+- **The bench's default timing hid the live failure.** With words reported after 0.3 s, a single "stop" already interrupted 5 of 5 in `"always"` mode before the change, while a person on a Mac got 0 of about 5 on the same code. The model's `resultLagMs` is assumed, not measured. Told to report words 1.8 s late, the bench reproduces what the person saw (paused, "Not enough speech", carried on). When a bench result and a live result disagree, change the model until the bench shows the live result, then fix.
+- **This is not a live result.** Nobody has tried pull request 13 with a microphone. How late Chrome reports a short word, and how often the detector notices it, are still not known. Not run: the late-word run with the computer voice and the Hindi clips, and a default-mode run after the change (the laptop ran short of memory).
+
+The bench now prints a second score line, "one-word interruptions that stopped it only after it had carried on", for the late-word case.
+
