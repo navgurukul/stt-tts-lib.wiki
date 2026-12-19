@@ -72,3 +72,28 @@ Computer voices are easy for the voice detector: clear, evenly loud, slow. On 16
 ## Using it for a change
 
 Run it before and after, with the same clips, and put both tables in the pull request. If a number moves that you did not mean to move, find out why before asking for review. If you change what the scripted recogniser assumes, say so: the earlier numbers are then not comparable.
+
+## A person's recorded voice (19 December 2026)
+
+A maintainer recorded the bench's sentences himself: 20 clips in English and 10 in Hindi, through a headset, 16 kHz mono. The bench was run on them at pull request 11's head (`63195e2`), next to the computer voice on the same code. **Measured**, headless Chrome 159 on Windows, real voice detector, modelled recogniser, no microphone.
+
+| | His voice, English | His voice, Hindi | Computer voice |
+| --- | --- | --- | --- |
+| Turns delivered | 7 of 7 | 5 of 5 | 7 of 7 |
+| Words lost across turns | 0 of 48 | 0 of 51 | 0 of 48 |
+| End of turn after speech, median | 1371 ms | 1401 ms | 1495 ms |
+| One-word answers the detector called too short: delivered | 5 of 5 | 2 of 2 | 6 of 6 |
+| Answer under 600 ms after the assistant: delivered | 4 of 7 | 4 of 5 | 4 of 7 |
+| Cut off during a 700 ms or 1000 ms pause | 0 of 4 | not run | 0 of 6 |
+| Sentence interruptions that stopped the assistant | 3 of 3 | 1 of 1 | 3 of 3 |
+| Assistant quiet after the user starts, median | 342 ms | 400 ms | 370 ms |
+| One-word interruptions that stopped the assistant | 0 of 5 | 0 of 3 | 0 of 5 |
+| A far voice delivered as the user's words | 0 of 4 | 0 of 4 | 0 of 4 |
+
+What this shows:
+
+- **Given clean audio, the detector and the conversation logic treat a person's voice like the computer voice.** No sentence was missed or called too short. So the sentences the detector missed in his live runs on a Mac (5 of 10 on pull request 8) are not explained by his voice or by the logic. What is left is the audio the microphone stream delivers in a live browser, which fits the result that one shared stream (pull request 11) mostly cures it. See [Open questions](Open-questions), row 15.
+- **One word still never interrupts**, with a real voice too: 7 of 8 paused the assistant and it carried on, and one ("No.") the detector did not notice at all.
+- The quick answer right after the assistant stops (under 600 ms) is the weakest row for both voices: about half are delivered and each loses its first word.
+
+**Trim recordings before using them.** The bench finds the speech in a clip with a fixed loudness threshold (10 ms windows louder than 0.01). A recording with room noise, and a second of it before the person speaks, is placed wrongly: the first run on the untrimmed clips put every word about a second early and reported pauses cut off and interruptions noticed late that were not real. Cut each clip to about 100 ms before the speech and 200 ms after it, or the numbers mean nothing. A threshold relative to the clip's own noise would remove the need; not done yet.
