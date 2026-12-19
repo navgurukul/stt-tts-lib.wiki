@@ -137,3 +137,22 @@ A reply can contain a stop word of its own ("No.", "Wait."). Where the recognise
 - **The -30 dB row is an older weakness, not the stop word.** The log shows the stop word ignored, and then "[Echo guard] The user is speaking": at a faint echo the guard sometimes takes the echo for a voice, the reply is paused, the recogniser's words (the assistant's own) confirm an interruption. Same rate before and after. Not fixed. It varies from run to run, so one run of four says little: repeat it.
 - **Reasoned, not measured:** the 3 s window, and the list of words a recogniser writes the same way ("know" for "no", "weight" for "wait").
 
+### The assistant's own words during a pause (third commit, 20 December 2026)
+
+The third commit (`3233231`) deals with the -30 dB row above. When a paused reply is judged, two or more heard words that are nothing but words following one another in what the assistant said in the last 8 s are taken for its echo, and the reply carries on. **Measured**, same bench, the recogniser set to hear the loudspeaker, second commit against third:
+
+| Run | Second commit | Third commit |
+| --- | --- | --- |
+| `own-word`, echo guard on, echo at -30 dB: the assistant interrupted itself | 5 of 12 | 0 of 12 |
+| The same runs: the reply paused once and carried on | not counted | 4 of 12 |
+| Worst case (`--model='{"hearsAssistant":true}' --echo=-12`): noises that stopped the assistant | 4 of 5 | 1 of 5 |
+| Worst case: one-word / sentence interruptions | 5 of 5 / 3 of 3 | 5 of 5 / 3 of 3 |
+| Worst case: "okay" taken as an interruption | 1 of 1 | 1 of 1 |
+| Normal timing, recogniser does not hear the assistant: one-word / sentence interruptions, "okay", noises that stopped it | 5 of 5 / 3 of 3, 0 of 1, 0 of 5 | the same |
+| Words 1.8 s late: one-word interruptions | 4 of 5 | 4 of 5 |
+
+- The worst-case figures in the "second commit" column were measured on the first commit; the second changed nothing on that path.
+- **What is left in the worst case.** The one noise that still stopped the assistant (claps) was heard as the assistant's words out of order. "Okay" still interrupts there, because it is heard in the middle of the assistant's words ("describes how water okay moves") and the words are judged as a whole. Taking the assistant's words out first and judging what is left would deal with both; not built.
+- **The bench flatters this change.** Its recogniser writes every word of the echo correctly. How Chrome writes an echo it half hears is not known, and a garbled echo will still pass for an interruption. This needs a live run with loudspeakers and `sharedMicrophone: false`.
+- **Bench runs sometimes fail to start** ("Chrome did not open the bench page", 3 times in about 20 runs on this laptop, when memory was short). Run again.
+
