@@ -37,6 +37,7 @@ If you learn something by testing, add it with the same detail. If you find an e
 - [Browser and device facts](Browser-and-device-facts): what Chrome's recogniser, the voice detector and the runtime actually do.
 - [Conversation bench](Conversation-bench): a repeatable test of turns, pauses, interruptions, noise and echo, and what it has shown.
 - [Real-room test](Real-room-test): the same conversation on a real microphone, real loudspeakers and Chrome's own recogniser, and what that showed.
+- [Voice check](Voice-check): a 12-minute test a person runs with their own voice, ending in a scorecard. A draft; not yet run with a voice.
 - [Review, test and release](Review-test-and-release): who merges, what must be tested by hand, how a release is cut.
 - [Open questions](Open-questions): what nobody has verified yet.
 
