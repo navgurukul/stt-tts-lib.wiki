@@ -102,20 +102,20 @@ Three runs by the same tester on the same machine (a MacBook Pro's own microphon
 
 - The word did reach the microphone. Its peaks were -6 to -20 dB, against the assistant's echo at -34 to -46 dB on average and far lower most of the time. So this is not the echo drowning the word, and not the library dropping a word it had.
 - When the assistant went on, the tester said the word again: in 33 of the 36 tries, two to five times, about a second and a half apart. Nobody had asked for that; it is what a person does.
-- Where Chrome wrote a stop word at all (7 of the 24 tries with `"always"`), it came 0.2 to 1 s after the second or third saying had ended, and as the word twice: "stop stop", "no no", "wait wait", "top top". "Stop" was written "top" in 3 of its 4 appearances, and "top" also began the sentence "Stop, I want to ask something else".
-- In the other 15 tries Chrome wrote nothing in the 8 s watched, even where the word was said four times.
+- Where Chrome wrote a stop word at all (6 of the 24 tries with `"always"`), it came 0.2 to 1 s after the second or third saying had ended, and as the word twice: "stop stop", "no no", "wait wait", "top top". "Stop" was written "top" in 3 of the 5 tries of parts 3 and 6 in which Chrome wrote it, and "top" also began the sentence "Stop, I want to ask something else".
+- In 16 tries Chrome wrote nothing in the 8 s watched, even where the word was said four times; in the other 2 it wrote other words.
 - Both stops that the first scorecards counted for part 3 (one in each `"always"` run) came after the second saying. Counted as "one word, said once", all three runs are 0 of 12.
 
 **The word said twice on request (part 6, one run, 6 tries):** 4 stopped (Chrome wrote "top top", "stop", "wait wait", "react weight"), 2 paused and carried on with nothing written. The first scorecard said 3 of 6: it did not take "top top" for "Stop stop".
 
-**A single short word in a quiet moment is not safe either.** "Yes" with the assistant silent and the recogniser already open: written in 3 of 5 tries, 1.1 s after it began in the two fastest; nothing in 2. So the recogniser's trouble with one short word is not only the loudspeaker. Whether it is worse over the loudspeaker (0 of 24 against 3 of 5) because of the echo canceller is **Open**; a run with headphones would say.
+**A single short word in a quiet moment is not safe either.** "Yes" with the assistant silent and the recogniser already open (the `"always"` run of 20 December): written in 3 of 5 tries, 0.9 and 1.1 s after it began in the two fastest; nothing in 2. So the recogniser's trouble with one short word is not only the loudspeaker. Whether it is worse over the loudspeaker (0 of 24 against 3 of 5) because of the echo canceller is **Open**; a run with headphones would say.
 
 **What the library did with the words it got, and what changed.**
 
 - "top top" and "stop stop" with no pause from the voice detector (3 tries): nothing happened, because two words were left to the voice detector, and it had reported nothing. **Code, pull request 13 (`9309ad8`):** up to three stop words and nothing else are now taken as one stop word is, 0.3 s after the last. Unit tests only.
 - "no", then "no no" 173 ms later (1 try): the first was dropped as "not the whole of it". Same change.
 - A lone "top" (1 try): handled since `d1370e8`.
-- With all of that, 4 or 5 more of the 24 tries would have stopped, each only after the word had been said again, 3.5 to 6 s after the cue. That is a guess from the timelines, not a run.
+- With all of that, 4 more of the 24 tries would have stopped, each only after the word had been said again, 3.5 to 6 s after the cue. That is a guess from the timelines, not a run.
 
 **What follows for one word said once.** On this machine it cannot be fixed in how the library reads the recogniser, because the recogniser gives no word. What could work is not decided and nothing is built: a small keyword model listening to the microphone itself, or stopping when a second short sound follows a pause that had just been called a false alarm. **Open**, and on hold until the open pull requests are merged.
 
