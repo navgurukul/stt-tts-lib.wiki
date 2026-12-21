@@ -55,11 +55,38 @@ The bars are proposals. The scorecard prints counts beside them and gives no ver
 
 | Question | Who |
 | --- | --- |
-| Are these the right five parts? What did testing by hand catch that they would miss? | everyone who has tested by hand |
+| Are these the right parts (five at first, six since 20 December)? What did testing by hand catch that they would miss? | everyone who has tested by hand |
 | Are the bars right? | maintainers |
 | The first run, as a shakedown of the test itself: what on the screen was unclear, where did the scoring disagree with you? | the project's new owner |
 | A run on the Mac where "stop" failed 0 of 30: once with the defaults, once with `listenAhead: "always"` | the maintainer who made that count |
 | Hindi words (`--lang=hi-IN`): not yet tried by anyone | any Hindi speaker |
+
+## The first run (20 December 2026)
+
+**Measured**, by the project's new owner: a MacBook Pro, its own microphone and loudspeakers, Chrome 159, English, on pull request 14 at `2cb846f`. One run with the defaults, one with `listenAhead: "always"`. One person, one room, 4 to 12 tries a line: a first reading, not a verdict.
+
+| Line | Defaults | `listenAhead: "always"` | Proposed bar |
+| --- | --- | --- | --- |
+| Quiet answers delivered with their first word | 8 of 10 | 7 of 10 | 9 of 10 |
+| The assistant stopped itself while nobody spoke | 0 of 4 | 0 of 4 | 0 |
+| One-word stops that stopped it | 0 of 12 | 1 of 12 | 10 of 12 |
+| Sentence stops that stopped it | 5 of 5 | 5 of 5 | 4 of 5 |
+| "okay" / "hmm" that wrongly stopped it | 0 of 4 | 0 of 4 | 0 |
+
+What the breakdown lines say:
+
+- **Quiet answers.** Of the 5 misses in the two runs, 4 are "Chrome wrote nothing like it": the recogniser did not write the answer at all, which no setting of the library changes. 1 (in the `"always"` run) is "Chrome wrote it and the library did not deliver it". That one is the library's, and it is **Open**: the try's timeline is in the result file, which has been asked for.
+- **One-word stops, defaults.** All 12 "paused, then carried on", and in all 12 Chrome never wrote the word. That is the known limit of the default mode: the recogniser opens only after the pause, and the word is over by then.
+- **One-word stops, `"always"`.** 10 "paused, then carried on", 1 no reaction, 1 stopped. Of the 11 that did not stop it, Chrome "never wrote the word" in 10. The tester saw two things on the screen: Chrome writing "top" for "Stop", and words arriving after the assistant had carried on. The scoring looked for the exact word, so "top" counted as "never wrote the word"; how many of the 10 were "top" and how many nothing is in the result file, not in the scorecard.
+- **Timing.** From Chrome noticing speech to its first text: median 267 ms with the defaults (0 to 994), median 981 ms in `"always"` (632 to 3931, 19 tries). The bench model assumes 300 ms; in `"always"`, where the recogniser also hears the loudspeaker, a second is nearer.
+- **Loudness at the microphone.** The assistant alone: -64.5 dB and -45.8 dB in the two runs. The tester alone: about -18 dB. On this Mac the echo canceller leaves a wide gap between the two.
+- **The tester and the scoring** agreed on whether the assistant stopped in 11 of 21 tries in the first run and 20 of 21 in the second. The question on the screen was reworded between the two ("Did the assistant stop and stay quiet?").
+
+What changed because of this run (21 December 2026):
+
+- **Code, pull request 13.** A lone word that Chrome writes in a stop word's place counts as that stop word: "top" for "stop" (measured above), "know" for "no", "weight" for "wait", "bus" for "bas" (expected, not measured). In every mode, also for the one word heard while a reply is paused. Unit tests only; **Open** until the one-word parts are run again with a voice.
+- **Code, pull request 14.** The scorecard now has a line with what Chrome wrote in the tries that failed, for example `"top" ×6, nothing ×3`, so the next run answers that question on its own. Read that line before pasting a scorecard in public: words spoken in the room can be in it.
+- **Code, pull request 14.** A sixth part, a stop word said twice ("Stop stop", "Wait wait"), with no bar yet. **Open**: nobody has run it.
 
 ## What comes after a first run
 
