@@ -246,3 +246,22 @@ Draft pull request 22 lets the voice check keep the sound of each try (`--save-a
 - **Open:** nobody has listened to the kept clips. In the first of the three runs other people could be heard in the room.
 
 What changes: until now the working guess was that a short word is lost because it is said over the assistant. With computer voices it is lost in a quiet moment too, while the sound has it. That is the case a small keyword model on the library's own sound can fix ([Open questions](Open-questions), row 2).
+
+### A small recogniser limited to the stop words, on the same clips (same night)
+
+Vosk's small English model (40 MB, Apache 2.0) can be given a word list and told to hear nothing else. Run offline on the laptop, in Python, on the clips above and on the bench's clean clips, with the list `stop`, `wait`, `no`:
+
+| Clips | Tries | Chrome | Whisper tiny | Whisper small.en | Vosk small, three words |
+| --- | --- | --- | --- | --- | --- |
+| One stop word, assistant silent | 36 | 2 | 22 | 32 | 34 |
+| The same, from the library's short-sound pieces | 34 | | 17 | 29 | 30 |
+| One stop word over the assistant | 24 | 0 | 12 | 9 | 14 |
+| One clean stop word (two computer voices, one person) | 9 | | | | 9 |
+
+- **Measured:** false stops: 0 of 31 kept clips of "Yes" and "One two three four five"; 0 of 32 clean sentences; 2 of 17 clean single words or phrases not on the list ("wait" for "Right" and for "Five").
+- **Measured:** with thirty-odd common words added to the list as alternatives, those two went away and recall in quiet fell to 27 of 36. The list was written after seeing the two failures, so that is not a test yet.
+- **Measured:** 69 ms for a piece of 0.9 s (median), natively. Not measured in a browser.
+- **Read (pages, not tried):** there is a Hindi model of the same size and licence; two browser builds exist, `vosk-browser` (Apache 2.0, last commit December 2022) and Vosklet (MIT, maintained, needs cross-origin isolation headers on the page).
+- **Open:** everything about people. These are computer voices and nine clean clips. No trustworthy clip of the assistant's own voice exists yet to test false stops on: the run meant to collect them had people talking in the room. The Indian English model of the same family did much worse on these American computer voices (21 of 36) and says nothing yet about Indian speakers.
+
+The trial is written up on issue 21. Nothing of it is in the library.
