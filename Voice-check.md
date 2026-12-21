@@ -191,13 +191,13 @@ What follows: on those tries the sound was there and the recogniser noticed it, 
 
 | | Result |
 | --- | --- |
-| One word said once | 5 of 12 stopped the assistant (wait 3 of 4, no 1 of 4, stop 1 of 4) |
+| One word said once | 4 of 12 stopped the assistant at once (wait 3 of 4, no 1 of 4); 1 more ("stop") only after the reply had carried on. The run's own scorecard says 5 of 12: the scoring could not see a reply carrying on until `71b60f9` |
 | Chrome wrote the word | the same 5 of 12; nothing in the 7 misses |
 | A stop word said twice | 6 of 6 |
 | The tester said the word again unasked | 0 of 18 |
 
 - **The repeated-word change works with a voice.** In 3 of the 6 said-twice tries Chrome wrote both words before the voice detector reported anything. On the older code that case did nothing. Now the two words are taken as one stop about 300 ms after the second, and the assistant is quiet about 0.5 s later.
-- **A late word is caught, too late to feel like a stop.** Once the reply was paused, carried on after 1.3 s with no words, and then Chrome wrote "stop"; the assistant went quiet 3.8 s after the cue. The scoring says stopped, the tester said not stopped. Hers is the better description.
+- **A late word is caught, too late to feel like a stop.** Once the reply was paused, carried on after 1.3 s with no words, and then Chrome wrote "stop"; the assistant went quiet 3.8 s after the cue. The scoring of that day said stopped, the tester said not stopped. She was right and the scoring was wrong: fixed in `71b60f9`, where such a try is "stopped only after it had carried on".
 - **The voice detector reported nothing in 4 of 12**, three of them "Stop", with the voice 4 to 12 dB over the tester's own level.
 
 **All four said-once runs of 21 December together** (two testers, 48 tries): Chrome wrote the lone word in 14 of 48: "wait" 8 of 16, "no" 4 of 16, "stop" 2 of 16. The voice detector paused the reply in 35 of 48; in 12 nothing happened at all. Said twice: 20 of 24.
@@ -224,3 +224,5 @@ What follows: on those tries the sound was there and the recogniser noticed it, 
 - **The detector and short words.** With the new log line, 5 of the 12 never-paused stop-word tries said "too short for the voice detector"; in the other 7 the detector noticed nothing although the word is plain in the loudness readings. The real-room test with recorded voices: 11 of 30 "too short". Said twice, the detector paused the reply in 4 of 6. **Open:** the same split for a person's voice.
 - **Other sound in the room.** In a first try at part 1, something else sounded for about a minute. Chrome wrote nothing in those five tries in a row; the tries around them were delivered. A block of misses is read against the loudness readings first.
 - **Shared microphone on and off** (real-room test, same minutes, 7 turns each, listening ahead on): on 4 and 6 of 7, off 6 and 5 of 7. No difference to see.
+
+- **The voice check itself, corrected the same evening (`71b60f9`).** A late stop is scored as late (no result file before this has a "resume" in it); a line counts tries with other sound at the microphone; the heading names the commit a run was made on.
