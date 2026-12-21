@@ -8,23 +8,23 @@ This page is for somebody taking the project over. It takes about 15 minutes to 
 
 ## Where it stands
 
-- `main` is npm 1.0.10 plus pull requests 2 and 12. It calls itself 1.1.0. **1.1.0 is not published.**
-- Nine pull requests are open, 3 to 11. All pass CI. None is merged because each needs a person to test it with a real voice and then merge it.
+- `main` is npm 1.0.10 plus pull requests 2, 5, 6 and 12 (5 and 6 were merged by `komalahire` on 21 December). It calls itself 1.1.0. **1.1.0 is not published.**
+- Seven pull requests are open for review: 3, 4 and 7 to 11. Two more are drafts: 13 (a single stop word) and 14 (the voice check). All pass CI. Each waits for a person to test it with a real voice, explain it in their own words, and then merge it.
 - The work is not blocked by code. It is blocked by people's time: testing by voice, reading the change, merging.
 
 | PR | Branch | What it does | State on 19 December |
 | --- | --- | --- | --- |
-| 5 | `fix/vad-lifecycle` | The voice detector starts, stops and fails safely; microphone errors reach the app | Tested by voice. **Ready to merge.** |
-| 6 | `fix/barge-in` | Interruptions: Hindi words count, the old reply's audio is dropped | Tested by voice. **Ready to merge.** |
-| 7 | `test/conversation-bench` | `npm run bench`: a repeatable test with computer voices | Reviewed. Merges after 5 and 6. |
+| 5 | `fix/vad-lifecycle` | The voice detector starts, stops and fails safely; microphone errors reach the app | **Merged 21 December.** |
+| 6 | `fix/barge-in` | Interruptions: Hindi words count, the old reply's audio is dropped | **Merged 21 December.** |
+| 7 | `test/conversation-bench` | `npm run bench`: a repeatable test with computer voices | Reviewed. **Next to merge.** Based on `main` since 21 December. |
 | 8 | `feat/listen-ahead` | The recogniser opens before the detector is sure, so first words are not lost | Voice test: quick "yes" 9 of 10, five-word sentence with long gaps 5 of 10. **Below the bar on its own.** See below. |
 | 9 | `feat/echo-guard` | Stops the assistant pausing at its own voice from the loudspeaker | Voice test: no false pauses in 17 replies. Sentence interruptions 11 of 11. |
 | 10 | `test/room-bench` | `npm run bench:room`: the same test on a real microphone and loudspeakers | Run on a Windows laptop and a Mac. No library code. |
 | 11 | `feat/shared-microphone` | The recogniser listens on the detector's microphone stream, not its own | Voice test: "yes" 9 of 10, five-word sentence 7 of 10. **One bug found and fixed the same day** (point 7 below); needs one more voice run. |
-| 3 | `feat/on-device-recognition` | Optional on-device recognition | One small voice test. After the stack. |
-| 4 | `feat/smart-turn` | Optional model that decides when a sentence is finished | Voice test below the bar (7 of 10). **Do not merge yet.** |
+| 3 | `feat/on-device-recognition` | Optional on-device recognition | One small voice test. After the stack. Brought up to date with `main` on 21 December (changelog conflict only). |
+| 4 | `feat/smart-turn` | Optional model that decides when a sentence is finished | Voice test below the bar (7 of 10). **Do not merge yet.** Brought up to date with `main` on 21 December; the merge needed real work in the voice detector and has not been run with a voice since. |
 
-Pull requests 7 to 11 are stacked: each is based on the one before. 5 and 6 merge first (either order; the second one conflicts in `README.md` only, keep both blocks). Then 7, 8, 9, 10, 11. Then 3, then 4. [Review, test and release](Review-test-and-release) has the full order and the reasons.
+Pull requests 7 to 11 are stacked: each is based on the one before, and 7 is based on `main`. 5 and 6 are merged. Next 7, then 8, 9, 10 and 11 together (judged on 11), then 3, then 4. [Review, test and release](Review-test-and-release) has the full order and the reasons.
 
 ## What the job is
 

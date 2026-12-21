@@ -43,9 +43,17 @@ From PR 7 on there is also `npm run bench`, the [conversation bench](Conversatio
 - After changing the `onnxruntime-web` version, clear the site data for the page once.
 - When you report a result, give the browser and version, the device, the language, whether you used headphones, and the log lines.
 
+### Try it on and off
+
+**Code** (pull request 11's branch and above, 21 December). The speech-to-speech panel of the test app has a box called "Try it on and off" with one choice each for `listenAhead` (library default, off, on, always), `sharedMicrophone` and `echoGuard` (library default, off, on). "Library default" sets nothing, so you hear what an app gets when it leaves the option out. "Change settings" ends the session so the other setting can be tried without reloading the page. At start the log says what the conversation was started with; paste that line with your result.
+
+The rule from now on: an option that changes how a conversation feels gets a switch in this box in the same change that adds the option. A number on a pull request is not enough; a person should be able to hear the difference.
+
+**Open:** the "Change settings" button has not been seen working after a finished Initialize, and the box has not been used in a voice test yet. Pull request 11 lists four comparisons to run with it.
+
 ## Order of the open pull requests
 
-Pull requests 2 and 12 merged on 16 December 2026. What is left: 5 and 6 (either first), then 7 (bench), 8 (listen-ahead), 9 (echo guard), 10 (real-room test), 11 (shared microphone). Then 3, then 4.
+Pull requests 2 and 12 merged on 16 December 2026, 5 and 6 on 21 December. What is left: 7 (bench), then 8 (listen-ahead), 9 (echo guard), 10 (real-room test) and 11 (shared microphone) together. Then 3, then 4. The bullets below about 5 and 6 are kept as the record of how they were tested.
 
 - Pull requests 3, 4, 5 and 6 are based on `main`. 5 and 6 both add changelog lines at the same place in `README.md`: whichever merges second keeps both blocks. A local trial of `main` + 5 + 6 + 7 to 11 had no other conflict and passed 343 unit tests (17 December).
 - Where each stood in the early hours of 17 December 2026, from what is written on the pull requests:
@@ -57,7 +65,8 @@ Pull requests 2 and 12 merged on 16 December 2026. What is left: 5 and 6 (either
   - 6: tested by `jabid-navgurukul` with a voice. The assistant did not pause by itself, a Hindi sentence interrupts it, and interrupting a long reply works. His count of 18 December (Mac M1, Chrome 153, built-in speakers and microphone): "stop", "no" and "ruko" stopped the assistant 0 of 30 times (17 paused it and it carried on, 13 got no reaction); "hmm" and "achha" stopped it 0 of 10 times, which is intended. One-word interruptions stay open (see [Open questions](Open-questions), row 2); the condition for merging, that nothing got worse and small words do not stop the assistant, is met. **Ready to merge.** Android does not work.
   - 3: one voice test each with on-device recognition off and on, too small to compare them.
   - 8, 9, 10, 11 on 19 December (`mayur-ng`, his own voice, a Mac): 8 passes "yes" (9 of 10) and fails the five-word run (5 of 10) on its own; 11 gets 9 of 10 and 7 of 10, with one bug (a session Chrome does not end) fixed on its branch the same day in `63195e2`. 9: no false pause in 17 replies, 11 of 11 sentence interruptions. 10: run on the Mac, numbers in [Real-room test](Real-room-test). **8 to 11 merge together once 11 passes both runs (9 of 10 each) at `63195e2` or later.** Still to do on 11: unplug or switch the microphone during a conversation.
-- Pull requests 7 to 11 are stacked: 7 is based on the branch `integration/vad` (2 with 5 and 6 merged in), 8 on 7, 9 on 8, 10 on 9, 11 on 10. Once 2, 5 and 6 are in `main`, point 7 at `main`.
+- Pull requests 7 to 11 are stacked: 7 is based on `main` (since 21 December), 8 on 7, 9 on 8, 10 on 9, 11 on 10. The branch `integration/vad` now equals `main` and is no longer needed.
+- Pull requests 3 and 4 were brought up to date with `main` on 21 December. 3 conflicted only in the changelog. 4 conflicted in the voice detector: pull request 5 uses the per-frame callback to notice that audio has stopped arriving, and 4 uses the same callback to feed its turn model. The merged code does both in one handler, and a unit test fails if the first half is removed. **Open:** neither has been run with a voice since the merge.
 - Pull request 10 adds no library code. Run it on your own machine before merging and add your numbers to [Real-room test](Real-room-test): one machine's numbers are all there is.
 - Pull request 11 does not merge until somebody has run its four checks with their own voice (they are listed on the pull request). It also contradicts the reason pull request 3 keeps its managed microphone to on-device sessions; see [Browser and device facts](Browser-and-device-facts). Settle that before merging 3.
 - Pull request 3 changes the same recogniser code as 8. Whichever merges second needs its conflicts resolved by someone who has read both.
