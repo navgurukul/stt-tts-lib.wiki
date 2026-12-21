@@ -92,7 +92,7 @@ What changed because of this run (21 December 2026):
 
 Three runs by the same tester on the same machine (a MacBook Pro's own microphone and loudspeakers, Chrome 159, `en-US`): the two of 20 December above, and a third on 21 December of parts 3 and 6 only, with `listenAhead: "always"`, after "top" had been made to count as "stop". The result files hold, for every try, each event with its time and the loudness at the microphone every 20 ms. Everything below is **Measured** from those files unless it says otherwise.
 
-**A stop word said once was never written by Chrome.**
+**A stop word said once was never written by Chrome** in these three runs. (With the word said once on request, the same voice got it written in 7 of 24 tries the same afternoon: see the next section.)
 
 | | Tries | Chrome wrote the word after it was said once | Chrome wrote something else | Chrome wrote nothing before the word was said again |
 | --- | --- | --- | --- | --- |
@@ -127,6 +127,44 @@ Three runs by the same tester on the same machine (a MacBook Pro's own microphon
 - Scored again with this, the three saved runs give 0 of 12, 0 of 12 and 0 of 12 for one word, and 4 of 6 for the word said twice.
 
 **Open after this:** the same parts on another machine and another voice (one tester on one Mac is all of this); a run with headphones; whether the repeated-word change holds with a voice.
+
+## Said once on request, with headphones, and a second voice (21 December 2026, afternoon)
+
+Three more runs of parts 3 and 6 with `listenAhead: "always"`, each on a MacBook Pro with Chrome 159 and `en-US`. Two are by the tester of the runs above (`komalahire`), on the test as of `55715b6`: the cue says "once only", the page counts the sayings, the library takes a repeated stop word. One of the two is over the loudspeakers, one with headphones. The third is by a second tester over loudspeakers, on the test as it was before those changes; its numbers below are that file scored again with the current scoring. Everything is **Measured** from the result files unless it says otherwise.
+
+| | First tester, loudspeakers | First tester, headphones | Second tester, loudspeakers (older code) |
+| --- | --- | --- | --- |
+| Loudness at the microphone: the assistant alone, the tester alone | -56.4 dB, -20.5 dB | -74.3 dB, -23.6 dB | -67.4 dB, -16.2 dB |
+| One-word tries in which the word was said once only | 11 of 12 | 10 of 12 | 4 of 12 |
+| **One word that stopped the assistant** | **3 of 12** | **4 of 12** | **2 of 12** |
+| Stopped only after the word was said again | 0 | 1 | 1 |
+| The voice detector paused the assistant, Chrome wrote nothing, it carried on | 8 | 5 | 4 |
+| Nothing happened at all | 1 | 2 | 5 |
+| Which word stopped it | "Wait" 3 of 4, "Stop" 0 of 4, "No" 0 of 4 | "Wait" 2 of 4, "Stop" 1 of 4, "No" 1 of 4 | "No" 2 of 4, "Stop" 0 of 4, "Wait" 0 of 4 |
+| **A stop word said twice that stopped the assistant (part 6)** | **4 of 6** | **5 of 6**, the sixth after a third saying | **5 of 6**, the sixth after a third saying |
+| Tries in which the assistant paused before anyone spoke | 0 of 18 | 0 of 18 | 0 of 18 |
+
+The headphone run's file says "loudspeakers": the choice on the page was not changed. The assistant at -74 dB at the microphone, which is silence, bears the headphones out.
+
+**It is not the loudspeaker.** With headphones nothing of the assistant reached the microphone, and one word said once still stopped it in only 4 of 12 tries; in 7 of the 8 misses Chrome wrote nothing. Over the loudspeakers it was 3 of 12, with nothing written in all 9 misses. This answers the question the section above left open: the echo is not what keeps the word from being written. 4 against 3 of 12 is within chance. Chrome's recogniser does not write most lone short words, whatever else is sounding.
+
+**Said once, the word is written in about one try in four to one in three, not never.** The voice that got 0 of 24 in the morning got 7 of 24 once the cue asked for the word once only. Why none of the morning's first sayings was written is **Open**: nothing in the files says. Which word it is matters, and differs by voice: "Wait" stopped the assistant in 5 of 8 tries for the first tester and 0 of 4 for the second, "No" in 1 of 8 and 2 of 4, "Stop" in 1 of 8 and 0 of 4. "Stop" did worst, 1 of 12 over the three runs, and in 6 of the 11 tries of both parts in which Chrome wrote it, it wrote "top".
+
+**The voice detector hears the word; the recogniser does not write it.** For the first tester the detector paused the assistant after the word in 20 of the 24 one-word tries; Chrome wrote a word in 8 of the 24. For the second tester the detector reported nothing in 5 of 12 tries, though that voice was the loudest at the microphone of the three runs. Why is **Open**; it has not been looked into.
+
+**Said twice works.** Of 18 tries with a stop word said twice, 14 stopped the assistant, 2 more did after a third saying, and in the 2 that did not Chrome wrote nothing. In every try in which Chrome wrote anything, the assistant stopped. Where the voice detector paused the assistant first (15 of the 16), the stop was confirmed 1.1 to 1.9 s after it went quiet.
+
+**How the stops came about.**
+
+- Of the first tester's 7 one-word stops, 6 came the way pull request 6 works: the voice detector pauses the assistant and the recogniser's word confirms it. That needs the recogniser to be open already, which is `"always"`; with the defaults the same voice got 0 of 12 on 20 December.
+- 1 came from the recogniser alone, with nothing from the voice detector (pull request 13's first commit): the assistant stopped 0.8 s after Chrome's text. It is the first time that path has been seen working with a voice.
+- The repeated-word change (`9309ad8`) was not put to the test by the first tester's two runs: wherever Chrome wrote the word twice, the detector had already paused the assistant, and the older code would have stopped too. The second tester's run, on the older code, has the case it is for three times ("wait wait" twice and "stop stop" once, written by Chrome while the detector reported nothing: nothing happened). So the fault is real for a second voice, and the fix has still not been run with a voice. **Open.**
+
+**The test itself.** The new cue did its work: the word was said again in 3 of the first tester's 24 one-word tries, against 33 of 36 before. The tester and the scoring agreed on 18 of 18 and 17 of 18 tries; the one they differ on is a stop that came after the second saying. Not built: a line on the scorecard when "loudspeakers" is chosen and the assistant cannot be heard at the microphone, which would have caught the wrong label.
+
+**What follows.** Reading the recogniser cannot reach the proposed bar of 10 of 12 for one word said once: the ceiling is how often Chrome writes a lone short word, and that was 7 of 24 and 2 of 12 here. What is left for one word said once is something that listens to the microphone itself for the few stop words, since the voice detector already hears most of them. Not decided, not built, and on hold until the open pull requests are merged. Until then the honest instruction to a user is: say it twice.
+
+**Open after this:** the second tester's run again on the current code; the first maintainer's Mac (the 0 of 30 of 18 December); Hindi words with `--lang=hi-IN`.
 
 ## What comes after a first run
 
