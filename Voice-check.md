@@ -170,3 +170,17 @@ The headphone run's file says "loudspeakers": the choice on the page was not cha
 
 - The result file has the time from Chrome noticing speech to its first text. That is the first measured value for the bench model's `resultLagMs`, which is assumed today.
 - It also has what Chrome wrote while only the assistant spoke. That is how Chrome writes down an echo, which pull request 13's third commit could only guess at.
+
+## Where nothing happened: was the voice there? (21 December 2026, from the result files)
+
+**Measured**, by reading the three afternoon result files; no new run.
+
+In 8 one-word tries the assistant was never paused (3 of the first tester's 24, 5 of the second tester's 12). The question was whether the tester's voice reached the microphone at all in those tries.
+
+- It did. The loudest 0.2 s after the cue was between 2.7 dB under and 6.3 dB over the tester's own level in the sound check, in every one of the 8.
+- The voice detector logged nothing in all 8: no speech, no "too short".
+- Chrome reported speech, or wrote text, in 7 of the 8. In 3 of them it wrote the word (twice in two of them, on code from before the repeated-word fix).
+
+What follows: on those tries the sound was there and the recogniser noticed it, and the voice detector did not. Anything that listens for a stop word at the microphone cannot wait for the voice detector's pause as its only trigger.
+
+**Open:** why the voice detector reported nothing on a voice at normal level. The result files do not say (the echo guard and the detector's minimum speech length are the two candidates; neither logs when it turns a sound down).
