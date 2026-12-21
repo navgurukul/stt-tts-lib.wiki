@@ -171,3 +171,19 @@ The third commit (`3233231`) deals with the -30 dB row above. When a paused repl
 | The same `own-word` run on the third commit | 1 of 20 (paused itself in 3) |
 
 **Open.** The last two rows show a hole the tables above missed: with the echo guard on, the assistant still stops at its own "Pause." or "No." in 1 or 2 replies of 20, in different rows from run to run. The recogniser wrote the assistant's exact word each time, so the fourth commit is not the cause. The earlier tables ran one echo level at a time and happened to show none. Not fixed.
+
+### A stop word said again (fifth commit, 21 December 2026)
+
+**Code.** Up to three stop words and nothing else ("stop stop", "no no no", "top top") are taken as one stop word is. The reason is in the result files of three runs with a person's voice, see [Voice check](Voice-check): a stop word said once was written by Chrome in none of 24 tries, and where Chrome wrote one after it was said again, it wrote it twice.
+
+**Measured** (the same run as above, on the code with the commit in):
+
+| Run | Result |
+| --- | --- |
+| One-word interruptions that stopped the assistant | 10 of 10 |
+| Sentence interruptions | 6 of 6 |
+| "okay" / "right" taken as an interruption | 0 of 4 |
+| `own-word` over five echo levels, echo guard on: the assistant stopped itself | 1 of 20 (paused itself in 5) |
+
+Nothing moved. **Open:** the bench cannot show the change itself. Its recogniser writes a word said once, correctly, 0.3 s late; the measured one writes it in none of 24 tries. And none of its cases says a stop word twice. The change rests on unit tests until it is run with a voice. A bench recogniser that drops a lone short word is not built.
+
