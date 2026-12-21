@@ -80,7 +80,7 @@ What the breakdown lines say:
 - **One-word stops, `"always"`.** 10 "paused, then carried on", 1 no reaction, 1 stopped. Of the 11 that did not stop it, Chrome "never wrote the word" in 10. The tester saw two things on the screen: Chrome writing "top" for "Stop", and words arriving after the assistant had carried on. The scoring looked for the exact word, so "top" counted as "never wrote the word"; how many of the 10 were "top" and how many nothing is in the result file, not in the scorecard.
 - **Timing.** From Chrome noticing speech to its first text: median 267 ms with the defaults (0 to 994), median 981 ms in `"always"` (632 to 3931, 19 tries). The bench model assumes 300 ms; in `"always"`, where the recogniser also hears the loudspeaker, a second is nearer.
 - **Loudness at the microphone.** The assistant alone: -64.5 dB and -45.8 dB in the two runs. The tester alone: about -18 dB. On this Mac the echo canceller leaves a wide gap between the two.
-- **The tester and the scoring** agreed on whether the assistant stopped in 11 of 21 tries in the first run and 20 of 21 in the second. The question on the screen was reworded between the two ("Did the assistant stop and stay quiet?").
+- **The tester and the scoring** agreed on whether the assistant stopped in 11 of 21 tries in the first run and 20 of 21 in the second. Both runs used the same wording of the question; it was reworded afterwards ("Did the assistant stop and stay quiet?"), because a pause that carries on is easy to take for a stop.
 
 What changed because of this run (21 December 2026):
 
