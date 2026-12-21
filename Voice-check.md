@@ -203,3 +203,24 @@ What follows: on those tries the sound was there and the recogniser noticed it, 
 **All four said-once runs of 21 December together** (two testers, 48 tries): Chrome wrote the lone word in 14 of 48: "wait" 8 of 16, "no" 4 of 16, "stop" 2 of 16. The voice detector paused the reply in 35 of 48; in 12 nothing happened at all. Said twice: 20 of 24.
 
 **Open:** why the detector is silent on "stop" so often. The library does not log it yet (issue 19).
+
+## Run it on a machine before asking a person (21 December 2026)
+
+**Rule.** Before anybody is asked for a voice run, the same run is made on a machine with nobody speaking, and its result goes with the ask. `npm run bench:voice -- --yes --robot` does that (draft pull request 14): a Windows voice says each phrase through the loudspeakers at the cue. The scorecard says that a computer voice spoke.
+
+**Measured**, one Windows laptop, USB microphone, built-in loudspeakers, Chrome 159, the stack of pull request 11 plus drafts 13 and 14:
+
+| Part | Settings | Computer voice |
+| --- | --- | --- |
+| 1, quiet answers | defaults | 20 of 20 ("Yes" 10 of 10, "One two three four five" 10 of 10) |
+| 2, nobody speaks | defaults | 0 of 4 self-stops |
+| 4, a sentence over the reply | defaults | 1 of 5 stopped; paused in all 5; Chrome wrote nothing in 4 |
+| 5, small words | defaults | 0 of 1 wrongly stopped; 3 of 4 not heard |
+| 3, one stop word | `listenAhead: "always"` | 0 of 12; Chrome wrote none |
+| 6, a stop word twice | `listenAhead: "always"` | 0 of 6; Chrome wrote none; paused in 4 |
+
+- **What it is good for:** parts 1 and 2, and finding a broken page or command. It found one at once: `--only=1 --tries=10` ran 5 of each phrase, not 10 (fixed).
+- **What it is not:** a check of whether a person can interrupt. Chrome does not write this voice while the assistant speaks, nor in most tries after the reply is paused. People's sentences are written. Parts 3 to 6 need a person.
+- **The detector and short words.** With the new log line, 5 of the 12 never-paused stop-word tries said "too short for the voice detector"; in the other 7 the detector noticed nothing although the word is plain in the loudness readings. The real-room test with recorded voices: 11 of 30 "too short". Said twice, the detector paused the reply in 4 of 6. **Open:** the same split for a person's voice.
+- **Other sound in the room.** In a first try at part 1, something else sounded for about a minute. Chrome wrote nothing in those five tries in a row; the tries around them were delivered. A block of misses is read against the loudness readings first.
+- **Shared microphone on and off** (real-room test, same minutes, 7 turns each, listening ahead on): on 4 and 6 of 7, off 6 and 5 of 7. No difference to see.
