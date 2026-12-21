@@ -184,3 +184,22 @@ In 8 one-word tries the assistant was never paused (3 of the first tester's 24, 
 What follows: on those tries the sound was there and the recogniser noticed it, and the voice detector did not. Anything that listens for a stop word at the microphone cannot wait for the voice detector's pause as its only trigger.
 
 **Open:** why the voice detector reported nothing on a voice at normal level. The result files do not say (the echo guard and the detector's minimum speech length are the two candidates; neither logs when it turns a sound down).
+
+## The second tester's rerun on current code (21 December 2026, evening)
+
+**Measured.** Parts 3 and 6, `listenAhead: "always"`, a MacBook's own loudspeakers and microphone, Chrome 159, `en-US`, on the code with the repeated-word change (`9309ad8`).
+
+| | Result |
+| --- | --- |
+| One word said once | 5 of 12 stopped the assistant (wait 3 of 4, no 1 of 4, stop 1 of 4) |
+| Chrome wrote the word | the same 5 of 12; nothing in the 7 misses |
+| A stop word said twice | 6 of 6 |
+| The tester said the word again unasked | 0 of 18 |
+
+- **The repeated-word change works with a voice.** In 3 of the 6 said-twice tries Chrome wrote both words before the voice detector reported anything. On the older code that case did nothing. Now the two words are taken as one stop about 300 ms after the second, and the assistant is quiet about 0.5 s later.
+- **A late word is caught, too late to feel like a stop.** Once the reply was paused, carried on after 1.3 s with no words, and then Chrome wrote "stop"; the assistant went quiet 3.8 s after the cue. The scoring says stopped, the tester said not stopped. Hers is the better description.
+- **The voice detector reported nothing in 4 of 12**, three of them "Stop", with the voice 4 to 12 dB over the tester's own level.
+
+**All four said-once runs of 21 December together** (two testers, 48 tries): Chrome wrote the lone word in 14 of 48: "wait" 8 of 16, "no" 4 of 16, "stop" 2 of 16. The voice detector paused the reply in 35 of 48; in 12 nothing happened at all. Said twice: 20 of 24.
+
+**Open:** why the detector is silent on "stop" so often. The library does not log it yet (issue 19).
