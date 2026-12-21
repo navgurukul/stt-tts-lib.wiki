@@ -40,6 +40,8 @@ Chrome opens a page. Press Start and follow it: it says what to say, and you say
 | 3 | say "Stop", "Wait" or "No" over the assistant | 12 | one-word interruptions that stopped it | 10 of 12 |
 | 4 | say a sentence over the assistant | 5 | sentence interruptions that stopped it | 4 of 5 |
 | 5 | say "Okay" or "Hmm" over the assistant | 4 | small words that wrongly stopped it | at most 0 |
+| 6 | say "Stop stop" or "Wait wait" over the assistant | 6 | stop words said twice that stopped it | none yet |
+| 7 | only with `--only=7` (draft pull request 22): say "Stop", "Wait" or "No" while the assistant is silent | 12 | stop words in a quiet moment that reached the app | none yet |
 
 The bars are proposals. The scorecard prints counts beside them and gives no verdict on the run: on 4 to 12 tries a line near its bar changes sides from one run to the next by chance.
 
@@ -226,3 +228,21 @@ What follows: on those tries the sound was there and the recogniser noticed it, 
 - **Shared microphone on and off** (real-room test, same minutes, 7 turns each, listening ahead on): on 4 and 6 of 7, off 6 and 5 of 7. No difference to see.
 
 - **The voice check itself, corrected the same evening (`71b60f9`).** A late stop is scored as late (no result file before this has a "resume" in it); a line counts tries with other sound at the microphone; the heading names the commit a run was made on.
+
+## Is the word in the sound the library gets? A first check with computer voices (21 December 2026, night)
+
+Draft pull request 22 lets the voice check keep the sound of each try (`--save-audio`, off unless typed, files stay on the tester's machine) and adds part 7, a control: the three stop words with the assistant silent. Both were run on one Windows laptop (Chrome 159, USB microphone, built-in loudspeakers) with two built-in computer voices saying the words through the same loudspeakers. The kept sound was then given to a second recogniser (Whisper small.en, offline on the laptop).
+
+| | Tries | Chrome wrote the word | Second recogniser hears it in the try's sound | The library cut a short-sound piece | Second recogniser hears it in a piece |
+| --- | --- | --- | --- | --- | --- |
+| One stop word, assistant silent (part 7) | 36 | 2 | 32 | 34 | 29 |
+| One stop word over the assistant (part 3) | 24 | 0 | 9 | 9 | 3 |
+| Stop word twice over the assistant (part 6) | 12 | 0 | 8 | 6 | 3 |
+
+- **Measured:** with the assistant silent, Chrome wrote a computer voice's lone "stop", "wait" or "no" in 2 of 36 tries. In the same runs it delivered "Yes" and "One two three four five" in 12 of 16. The word was in the sound the library gets: another recogniser read it in 32 of the 36.
+- **Measured:** over the assistant, the computer voice reached the library 8 dB (one voice) and 19 dB (the other) quieter than in quiet. It comes out of the same loudspeaker as the assistant, and the browser's echo canceller takes it down with the assistant's voice. A person is not in the loudspeaker's signal, so the two lower rows say little about a person.
+- **Measured:** Whisper tiny, the size a browser could carry, heard the word in 22 of the 36 quiet tries and wrote invented sentences in others. Whisper small.en is a stand-in for a listener and far too big for a browser.
+- **Open:** whether Chrome writes a person's lone stop word in a quiet moment. Nobody has run part 7 with their own voice. If it does not, the loss of one stop word is not about speaking over the assistant at all.
+- **Open:** nobody has listened to the kept clips. In the first of the three runs other people could be heard in the room.
+
+What changes: until now the working guess was that a short word is lost because it is said over the assistant. With computer voices it is lost in a quiet moment too, while the sound has it. That is the case a small keyword model on the library's own sound can fix ([Open questions](Open-questions), row 2).

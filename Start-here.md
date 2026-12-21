@@ -9,7 +9,7 @@ This page is for somebody taking the project over. It takes about 15 minutes to 
 ## Where it stands
 
 - `main` is npm 1.0.10 plus pull requests 2, 5, 6, 7, 12 and 20 (5, 6, 7 and 20 were merged by `komalahire` on 21 December, after she had run each and answered its questions in writing). It calls itself 1.1.0. **1.1.0 is not published.**
-- Six pull requests are open for review: 3, 4 and 8 to 11. Pull requests 8 to 11 point at `main` since 21 December; merging 11 alone brings in 8, 9 and 10. Two more are drafts: 13 (a single stop word) and 14 (the voice check). All pass CI. Each waits for a person to test it with a real voice, explain it in their own words, and then merge it.
+- Six pull requests are open for review: 3, 4 and 8 to 11. Pull requests 8 to 11 point at `main` since 21 December; merging 11 alone brings in 8, 9 and 10. Three more are drafts: 22 (the voice detector hands over short sounds, the voice check can keep its sound: groundwork for a keyword model, no behaviour changed), 13 (a single stop word) and 14 (the voice check). All pass CI. Each waits for a person to test it with a real voice, explain it in their own words, and then merge it.
 - The work is not blocked by code. It is blocked by people's time: testing by voice, reading the change, merging.
 
 | PR | Branch | What it does | State on 19 December |
