@@ -156,3 +156,18 @@ The third commit (`3233231`) deals with the -30 dB row above. When a paused repl
 - **The bench flatters this change.** Its recogniser writes every word of the echo correctly. How Chrome writes an echo it half hears is not known, and a garbled echo will still pass for an interruption. This needs a live run with loudspeakers and `sharedMicrophone: false`.
 - **Bench runs sometimes fail to start** ("Chrome did not open the bench page", 3 times in about 20 runs on this laptop, when memory was short). Run again.
 
+### A word written in a stop word's place (fourth commit, 21 December 2026)
+
+**Code.** A lone "top" counts as "stop" (and "know" as "no", "weight" as "wait", "bus" as "bas"). The reason is a run with a person's voice, see [Voice check](Voice-check). The bench's recogniser writes every word correctly, so it cannot show this case: it rests on unit tests. The bench was run to see that nothing else moved.
+
+**Measured** (default two computer voices, `listenAhead: "always"`):
+
+| Run | Result |
+| --- | --- |
+| One-word interruptions that stopped the assistant | 10 of 10 |
+| Sentence interruptions | 6 of 6 |
+| "okay" / "right" taken as an interruption | 0 of 4 |
+| `own-word` over five echo levels (-6 to -40 dB), echo guard on: the assistant stopped itself | 2 of 20 (paused itself in 7) |
+| The same `own-word` run on the third commit | 1 of 20 (paused itself in 3) |
+
+**Open.** The last two rows show a hole the tables above missed: with the echo guard on, the assistant still stops at its own "Pause." or "No." in 1 or 2 replies of 20, in different rows from run to run. The recogniser wrote the assistant's exact word each time, so the fourth commit is not the cause. The earlier tables ran one echo level at a time and happened to show none. Not fixed.
