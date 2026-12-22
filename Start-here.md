@@ -9,7 +9,7 @@ This page is for somebody taking the project over. It takes about 15 minutes to 
 ## Where it stands
 
 - `main` is npm 1.0.10 plus pull requests 2, 5 to 12 and 20 (5, 6, 7 and 20 were merged by `komalahire` on 21 December and 11, which brought 8, 9 and 10, on 22 December, each after she had run it and answered its questions in writing). It calls itself 1.1.0. **1.1.0 is not published.**
-- Two pull requests are open for review: 3 and 4. Both conflict with `main` since pull request 11 merged; 3 is next and is being brought up to date. Three more are drafts: 22 (the voice detector hands over short sounds, the voice check can keep its sound: groundwork for a keyword model, no behaviour changed), 13 (a single stop word) and 14 (the voice check). Each waits for a person to test it with a real voice, explain it in their own words, and then merge it.
+- Two pull requests are open for review: 3 and 4. 3 is next: it was brought up to date with `main` on 22 December (its own microphone feed and the shared microphone both hand the recogniser a track; with a shared stream the managed microphone is not opened) and needs one person's 10-minute check, listed on the pull request. 4 conflicts with `main` since pull request 11 merged. Three more are drafts: 22 (the voice detector hands over short sounds, the voice check can keep its sound: groundwork for a keyword model, no behaviour changed), 13 (a single stop word) and 14 (the voice check). Each waits for a person to test it with a real voice, explain it in their own words, and then merge it.
 - The work is not blocked by code. It is blocked by people's time: testing by voice, reading the change, merging.
 
 | PR | Branch | What it does | State on 19 December |
@@ -21,7 +21,7 @@ This page is for somebody taking the project over. It takes about 15 minutes to 
 | 9 | `feat/echo-guard` | Stops the assistant pausing at its own voice from the loudspeaker | Voice test: no false pauses in 17 replies. Sentence interruptions 11 of 11. |
 | 10 | `test/room-bench` | `npm run bench:room`: the same test on a real microphone and loudspeakers | Run on a Windows laptop and a Mac. No library code. |
 | 11 | `feat/shared-microphone` | The recogniser listens on the detector's microphone stream, not its own | Voice test: "yes" 9 of 10, five-word sentence 7 of 10. **One bug found and fixed the same day** (point 7 below); needs one more voice run by a person. Run without a person on 21 December (a computer voice, Windows laptop, defaults): "Yes" 10 of 10, five-word answer 10 of 10, 0 of 4 self-stops. |
-| 3 | `feat/on-device-recognition` | Optional on-device recognition | One small voice test. After the stack. Brought up to date with `main` on 21 December (changelog conflict only). |
+| 3 | `feat/on-device-recognition` | Optional on-device recognition | One small voice test. After the stack. Brought up to date with `main` again on 22 December, after pull request 11: a real merge in the recogniser code, and one bug found and fixed in it (a replaced recogniser left on-device recognition). Not run with a voice since. |
 | 4 | `feat/smart-turn` | Optional model that decides when a sentence is finished | Voice test below the bar (7 of 10). **Do not merge yet.** Brought up to date with `main` on 21 December; the merge needed real work in the voice detector and has not been run with a voice since. |
 
 Pull requests 5 to 11 are merged (the rows above are kept as the record of how each was tested). Next 3, then 4. [Review, test and release](Review-test-and-release) has the full order and the reasons.
