@@ -8,8 +8,8 @@ This page is for somebody taking the project over. It takes about 15 minutes to 
 
 ## Where it stands
 
-- `main` is npm 1.0.10 plus pull requests 2, 5, 6, 7, 12 and 20 (5, 6, 7 and 20 were merged by `komalahire` on 21 December, after she had run each and answered its questions in writing). It calls itself 1.1.0. **1.1.0 is not published.**
-- Six pull requests are open for review: 3, 4 and 8 to 11. Pull requests 8 to 11 point at `main` since 21 December; merging 11 alone brings in 8, 9 and 10. Three more are drafts: 22 (the voice detector hands over short sounds, the voice check can keep its sound: groundwork for a keyword model, no behaviour changed), 13 (a single stop word) and 14 (the voice check). All pass CI. Each waits for a person to test it with a real voice, explain it in their own words, and then merge it.
+- `main` is npm 1.0.10 plus pull requests 2, 5 to 12 and 20 (5, 6, 7 and 20 were merged by `komalahire` on 21 December and 11, which brought 8, 9 and 10, on 22 December, each after she had run it and answered its questions in writing). It calls itself 1.1.0. **1.1.0 is not published.**
+- Two pull requests are open for review: 3 and 4. Both conflict with `main` since pull request 11 merged; 3 is next and is being brought up to date. Three more are drafts: 22 (the voice detector hands over short sounds, the voice check can keep its sound: groundwork for a keyword model, no behaviour changed), 13 (a single stop word) and 14 (the voice check). Each waits for a person to test it with a real voice, explain it in their own words, and then merge it.
 - The work is not blocked by code. It is blocked by people's time: testing by voice, reading the change, merging.
 
 | PR | Branch | What it does | State on 19 December |
@@ -24,7 +24,7 @@ This page is for somebody taking the project over. It takes about 15 minutes to 
 | 3 | `feat/on-device-recognition` | Optional on-device recognition | One small voice test. After the stack. Brought up to date with `main` on 21 December (changelog conflict only). |
 | 4 | `feat/smart-turn` | Optional model that decides when a sentence is finished | Voice test below the bar (7 of 10). **Do not merge yet.** Brought up to date with `main` on 21 December; the merge needed real work in the voice detector and has not been run with a voice since. |
 
-Pull requests 7 to 11 are stacked: each is based on the one before, and 7 is based on `main`. 5 and 6 are merged. Next 7, then 8, 9, 10 and 11 together (judged on 11), then 3, then 4. [Review, test and release](Review-test-and-release) has the full order and the reasons.
+Pull requests 5 to 11 are merged (the rows above are kept as the record of how each was tested). Next 3, then 4. [Review, test and release](Review-test-and-release) has the full order and the reasons.
 
 ## What the job is
 

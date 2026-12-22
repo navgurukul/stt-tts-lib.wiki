@@ -37,14 +37,15 @@ If you learn something by testing, add it with the same detail. If you find an e
 - [Browser and device facts](Browser-and-device-facts): what Chrome's recogniser, the voice detector and the runtime actually do.
 - [Conversation bench](Conversation-bench): a repeatable test of turns, pauses, interruptions, noise and echo, and what it has shown.
 - [Real-room test](Real-room-test): the same conversation on a real microphone, real loudspeakers and Chrome's own recogniser, and what that showed.
-- [Voice check](Voice-check): a 12-minute test a person runs with their own voice, ending in a scorecard. A draft; not yet run with a voice.
+- [Voice check](Voice-check): a 12-minute test a person runs with their own voice, ending in a scorecard. Run by three people since 20 December.
 - [Review, test and release](Review-test-and-release): who merges, what must be tested by hand, how a release is cut.
 - [Open questions](Open-questions): what nobody has verified yet.
 
-## Where things stand (19 December 2026)
+## Where things stand (22 December 2026)
 
+- **22 December:** pull requests 7 to 11 are on `main` (bench, listen-ahead, echo guard, real-room test, shared microphone). Pull request 11 was merged by `komalahire` after her own voice run met every bar (quiet answers 19 of 20, no self-stop in 4, a sentence stopped the assistant 5 of 5, small words 0 of 4) and after her four checks; 8, 9 and 10 came in with it. One word said over the assistant still stops it 0 times in 96. See [Voice check](Voice-check), last section. The bullets below are the record up to 19 December.
 - Pull request 2 merged into `main` on 16 December 2026, after a maintainer re-ran the Android repeated-words case on an emulator. Pull request 12 followed the same evening. `main` is now 1.0.10 plus pull requests 2 and 12. It calls itself 1.1.0 and is not published: npm still serves 1.0.10.
-- Pull requests 3 to 11 are open, and 13 is a draft on top of 11. Until they merge, anything this wiki says about them is marked "in PR n". Where a page says "in PR 2" or "in PR 12", read "in `main`".
+- Pull requests 3 and 4 are open; 13, 14 and 22 are drafts. Anything this wiki says about an open one is marked "in PR n". Where a page says "in PR 2", or "in PR" 5 to 12 or 20, read "in `main`".
 - Pull request 12 fixed text to speech failing the first time in a fresh browser, found by a maintainer after pull request 2 merged. See [Browser and device facts](Browser-and-device-facts).
 - Pull requests 3, 4, 5 and 6 are based on `main`. Pull requests 7 to 11 (the bench, listen-ahead, the echo guard, the real-room test, the shared microphone) are stacked on 2 + 5 + 6. See [Review, test and release](Review-test-and-release) for the order.
 - A maintainer's test with his own voice on a Mac (16 December) found that PR 8 lost the first of several short words and most quick one-word answers. Both were fixed that day. His rerun on 17 December passed "yes" (9 of 10) and failed "one" in one run of two on PR 8, and found three more defects, fixed the same day: a first word the detector missed was dropped, a turn taken from a short sound was cut off while he was still speaking, and a last word reported after the stop was lost. No one has checked these fixes with a voice yet. See [Real-room test](Real-room-test).

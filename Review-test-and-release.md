@@ -53,7 +53,7 @@ The rule from now on: an option that changes how a conversation feels gets a swi
 
 ## Order of the open pull requests
 
-Pull requests 2 and 12 merged on 16 December 2026, 5 and 6 on 21 December. What is left: 7 (bench), then 8 (listen-ahead), 9 (echo guard), 10 (real-room test) and 11 (shared microphone) together. Then 3, then 4. The bullets below about 5 and 6 are kept as the record of how they were tested.
+Pull requests 2 and 12 merged on 16 December 2026, 5, 6 and 7 on 21 December, and 11 on 22 December, which brought 8 (listen-ahead), 9 (echo guard) and 10 (real-room test) with it. What is left: 3, then 4. Both conflict with `main` since 11 merged. The bullets below about the merged ones are kept as the record of how they were tested.
 
 - Pull requests 3, 4, 5 and 6 are based on `main`. 5 and 6 both add changelog lines at the same place in `README.md`: whichever merges second keeps both blocks. A local trial of `main` + 5 + 6 + 7 to 11 had no other conflict and passed 343 unit tests (17 December).
 - Where each stood in the early hours of 17 December 2026, from what is written on the pull requests:

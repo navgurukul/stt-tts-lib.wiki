@@ -285,3 +285,49 @@ The first day's clips had sentences and a few short answers as the "not a stop w
 - **Measured, and a limit of the rig:** one stop word over the assistant was heard in 1 of 24 tries on the second day and 14 of 24 on the first; the larger recogniser heard 7 of 24. The computer voice's word arrived 7 to 12 dB weaker than in quiet. A computer voice from the same loudspeaker as the assistant is not a person at the microphone: these runs cannot say how a person's stop word over the assistant fares.
 - **Measured:** the keyword spotter (candidate A on issue 21: sherpa-onnx, English, 5 MB small files or 14 MB full files, Apache 2.0) on the same clips: at its best setting 43 of 60 lone stop words in quiet with 11 of 120 ordinary single words mistaken (full files), 37 of 60 with 8 of 120 (small files). About where the word-list recogniser is with its everyday list. Both hear 26 or 27 of 27 clean stop words, so the loss is in the room and in Chrome's processing, not in the word being short.
 - **Open:** a person's run of parts 3 and 7 with the sound kept: a person close to the microphone is a different signal from a computer voice across a desk, and no number above speaks for it. Any of it in a browser.
+
+## People on the merged code, and a person's kept sound (22 December 2026)
+
+Two people ran the check on their Macs (Chrome 159, built-in microphone, laptop speakers, library defaults). All **Measured**; the stop-word cases are 12 tries each unless said.
+
+**The default check, on the code of pull requests 8 to 11** (`komalahire`, before she merged pull request 11):
+
+| Part | Result | Bar |
+| --- | --- | --- |
+| 1. Quiet answers that reached the app with their first word | 19 of 20 ("Yes" 9 of 10, the five numbers 10 of 10) | at least 18 |
+| 2. The assistant stopped itself when nobody spoke | 0 of 4 | 0 |
+| 4. A sentence stopped the assistant | 5 of 5 | at least 4 |
+| 5. Small words wrongly stopped it | 0 of 4 | 0 |
+
+- Every try was on the shared microphone stream. The tester and the scoring agreed on "did it stop" in 9 of 9.
+- On `main` the day before, the same tester got "one" in 0 of 11 and "yes" in 0 of 10. This is the first run in which every bar was met.
+
+**One stop word, said once:**
+
+| Where | Quiet moment (part 7) | Over the assistant (part 3) |
+| --- | --- | --- |
+| `komalahire`, Mac | Chrome wrote it 11 of 12 | 0 of 60 (30 with defaults, 30 with `listenAhead: "always"`) |
+| A second tester, Mac | Chrome wrote it 4 of 12 | 0 of 12 |
+| Windows laptop, computer voices (the sections above) | 2 of 60 | 0 of 24 on the second day |
+
+- In a quiet moment Chrome can write a lone stop word; how often depends on the speaker and the set-up. One visible difference is level: the first tester's word peaked at about -5 to -16 dB at the microphone, the second tester's at -11 to -20 dB, the computer voice at about -35 dB.
+- Over the assistant it is 0 everywhere: 0 of 96 tries on this day.
+- The short-sound mark of draft pull request 22 came after the cue in 24 of 24 quiet tries (224 to 864 ms long) and in 8 of 12 tries over the assistant. So the library does get the piece of sound to hand to a model.
+
+**The two keyword candidates on the second tester's kept clips** (24 tries; "with the cut piece" also counts the piece the detector cut out):
+
+| Candidate and setting | Quiet: whole 2.5 s | Quiet: with the cut piece | Over the assistant: whole | Over: with the cut piece |
+| --- | --- | --- | --- | --- |
+| Word-list recogniser, 3 words | 9 of 12 | 12 of 12 | 10 of 12 | 10 of 12 |
+| + 36 small words | 9 of 12 | 12 of 12 | 6 of 12 | 6 of 12 |
+| + 247 everyday words | 9 of 12 | 11 of 12 | 4 of 12 | 5 of 12 |
+| The model's whole vocabulary | 7 of 12 | 9 of 12 | 4 of 12 | 5 of 12 |
+| Keyword spotter, small files | 5 of 12 | 6 of 12 | 1 of 12 | 2 of 12 |
+| Keyword spotter, full files | 6 of 12 | 8 of 12 | 3 of 12 | 4 of 12 |
+| Chrome, same person and room, a run 15 minutes later | 4 of 12 | | 0 of 12 | |
+
+- The word-list recogniser with its everyday list heard a person's lone stop word in a quiet moment 11 of 12 times where Chrome wrote 4 of 12. That is at the 85-in-100 gate of issue 21, on 12 tries. Over the assistant it heard 4 or 5 of 12 where Chrome wrote none.
+- Neither candidate answered with the wrong stop word. The keyword spotter heard "stop" 4 of 4 in quiet, "wait" and "no" 1 or 2 of 8.
+- The kept clips are from an attempt about 15 minutes before the run whose Chrome counts are in the last row (the file times show it): same person, room and words, not the same tries. The clips are on one maintainer's laptop and are not shared.
+- **Open:** false stops on a person's ordinary words (the 8-of-120 figure is from computer voices); the assistant alone on a Mac; any of it in a browser; a second voice; Hindi.
+- **A fault in the tool, not fixed:** a run with a label used before leaves the earlier run's pieces in the sound folder, so a tester who zips the folder sends more than that run.
