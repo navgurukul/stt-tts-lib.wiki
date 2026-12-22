@@ -468,3 +468,13 @@ Read from the seven result files two people made on Macs (Chrome 159) on 22 Dece
 One turn each, no double turn, and no turn in a try the word did not fall in. From the library's report of the sound to the app having the turn: 0.97 to 1.14 s where the detector had opened the turn (the turn ends when the detector ends it), 0.35 to 0.44 s where the model's word opened it. Limits: one clip of one computer voice saying "stop", made worse by a script and not by a room; a file for a microphone has no echo; the file repeats on its own clock, so the word misses some tries and some tries close before the turn ends; the too-short case was reached through a setting, not at the defaults. This shows that the fallback works in a browser, in both of its cases. It does not show how often a person's word gets that far.
 
 **Open:** a person's part 7 run with it on and off (asked for); false turns in a real room, where a lone "no" from a television or a second speaker would now become a turn whenever the model hears it (in the conversation bench with computer voices: 0 of 69 tries where nobody said a stop word outside a reply).
+
+### The hand-over in a room where somebody is talking (22 December 2026, night; a computer voice, this laptop)
+
+**Measured (15 tries, `quietMoment` on, pull request 23 at `d56779a`, Chrome 159 on Windows, loudspeakers, a USB microphone):** the run was meant for a quiet room and the room was not quiet: other talk reached the microphone at about -32 dB before each cue, as loud as the test voice (the afternoon's quiet run: about -56 dB). So this is no with-and-without count. What it does show:
+
+- The test voice's "stop", "wait", "no" were lost in the room's talk: Chrome wrote none of the 15 and the model heard none of the 15 as said.
+- The voice detector cut the room's talk into 36 short sounds and the model was asked about each. It heard words that were not a stop word in 29, no word in 6, and a lone stop word in 1: "no", in a 256 ms sound.
+- That one was taken, and the app got a one-word turn "no" (Chrome wrote nothing for it). The test voice had said "stop" half a second earlier. So the hand-over runs end to end through real loudspeakers and a real microphone, and the same try shows its cost: in a room with talk, a short sound can become a turn nobody meant, here once in 36 checks and about four minutes.
+
+**Open:** the quiet-room run with it on and off on this laptop (not done: it needs the room quiet), and a person's run.
