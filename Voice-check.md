@@ -478,3 +478,20 @@ One turn each, no double turn, and no turn in a try the word did not fall in. Fr
 - That one was taken, and the app got a one-word turn "no" (Chrome wrote nothing for it). The test voice had said "stop" half a second earlier. So the hand-over runs end to end through real loudspeakers and a real microphone, and the same try shows its cost: in a room with talk, a short sound can become a turn nobody meant, here once in 36 checks and about four minutes.
 
 **Open:** the quiet-room run with it on and off on this laptop (not done: it needs the room quiet), and a person's run.
+
+### The hand-over in a quiet room, on and off (23 December 2026, a computer voice, this laptop)
+
+**Measured (part 7, pull request 23 at `d56779a`, Chrome 159 on Windows, loudspeakers, a USB microphone, room at about -56 dB; a Windows voice says "stop", "wait", "no" after the cue):**
+
+| | Reached the app | Chrome wrote it | The model heard it |
+| --- | --- | --- | --- |
+| `quietMoment` on (3 + 12 tries) | 15 of 15 | 0 of 15 | 15 of 15, all taken |
+| `quietMoment` off (12 tries) | 0 of 12 | 0 of 12 | 11 of 12 ("none" once), none taken |
+
+With it on the app got one turn per word, about 2.5 s after the cue (the word is said 0.4 s after it). Chrome wrote none of this voice's 27 quiet words, as in the afternoon run (0 of 12), so every one of the 15 turns came from the model. Limits: one computer voice, one laptop, 27 tries. Free memory was 1.2 to 1.7 GB and another job was using the processor; the model's checks took 290 to 670 ms (150 to 350 on a free machine).
+
+**Code (draft, pull request 23, commit `a3f21f9`): a rule against the turn nobody meant.** The evening before, in a room with talk, the model took a lone "no" out of somebody's talk (the section above). Other sound had ended about 0.4 s before it. Each short sound now says how long the microphone had been quiet before it began, and with `quietMoment` a stop word is taken only when that is 0.7 s or more (or not known). The model's log line says the length ("... in a 256 ms sound, 420 ms after other sound, ..."), and part 7's scorecard has two more lines: tries in which the model took a stop word that was not the one said, and words it left alone because other sound had just ended.
+
+**Open:** 0.7 s is a first guess from one turn. It has not been run against real room talk, and no person has run with it. In a person's part 7 run, read the "left alone" line: a real word there means the rule costs something.
+
+**Also found that night (Measured, pull request 29 into `main`):** on Windows on a busy laptop, a bench or voice-check run started right after another failed with "Chrome did not open the bench page" in 3 of 7 tries: the killed Chrome of the run before took 10 to 30 s to go. The script now asks Chrome to close and waits for it; 9 of 9 back-to-back starts worked after that. The same commit is on pull request 23's branch.
