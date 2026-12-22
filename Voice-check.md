@@ -357,3 +357,24 @@ The word-list recogniser of the sections above now runs in a page and is in the 
 - In one person's run the detector did not pause the reply at all in 5 of 12 tries. This build only reports a stop word there.
 - Where the model file is served from. The library has no address of its own; the demo names the copy the vosk-browser project serves. **Measured (22 December):** that copy holds the same 14 model files, byte for byte, as the model the numbers above come from (41,184,862 bytes; its SHA-256 is in the README). The library itself does not check the file, and that page is not ours.
 - English only, three words. Memory use is not measured.
+
+### A person's first live run with the model, and a false-stop count (22 December 2026, afternoon)
+
+**Measured: a second tester, MacBook Pro, Chrome 159, built-in microphone and loudspeakers, parts 3 and 7, the word said once.**
+
+| | Model on | Model off |
+| --- | --- | --- |
+| One word over the assistant that stopped it | 4 of 12 | 0 of 12 |
+| paused, then carried on | 4 | 8 |
+| no reaction from the voice detector | 4 | 4 |
+| Chrome wrote the word | 0 of 12 | 0 of 12 |
+
+By word, model on: "no" stopped the assistant 4 of 4 times, 0.45 to 0.75 s after the detector's pause. "wait" 0 of 4: the detector paused the reply, the model heard a similar everyday word ("eight", "made", "late"). "stop" 0 of 4 with and without the model: the detector did not react to it at all. In the quiet moment the model heard the right word 12 of 12 times, but it only reports there, so the app got the word only when Chrome wrote it (1 of 12).
+
+**Measured on the same tester's kept sound from the morning:** while the assistant plays, the word reaches the library about half as long as in a quiet moment ("stop" loud for 40 to 280 ms against 400 to 780 ms). The start of the word is what is missing. **Open:** the likely cause is the browser's echo cancellation; a run with headphones is asked for.
+
+**Measured: the word list is the only dial.** On that tester's 12 kept tries over the assistant the model hears the word 5 times with the everyday list and 10 times with the three stop words alone; with computer voices the three-word list takes a lone other word for a stop word in 39 of 120 clips against 10 of 120. The model's confidence value does not separate the two, and leaving the sound-alikes out of the everyday list changes nothing.
+
+**Measured: false stops in the conversation bench with the model on** (computer voices, headless Chrome): none. "okay"/"right" 0 of 4, noises 0 of 5, the assistant's own echo 0 of 5, thinking pauses 0 of 18, the assistant's own stop word 0 of 20. "stop", "wait", "no" over the reply stopped it 6 of 6 times.
+
+**Open.** Whether the model should act when the detector never paused the reply (the "stop" case); whether a stop word heard in a quiet moment should reach the app as the user's turn; the word list.
