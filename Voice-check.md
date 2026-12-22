@@ -448,3 +448,13 @@ Read from the seven result files two people made on Macs (Chrome 159) on 22 Dece
 - **Where the quiet-moment words are lost (72 tries, six runs, two people):** 32 reached the app. In 31 Chrome closed quickly and had written nothing. In 5 Chrome had not closed (above). In 4 the detector did not call the sound speech, so no turn ended. The largest loss by far is Chrome writing nothing for a lone word, which no wait changes. This is the case for handing the model's word to the app in a quiet moment (the model heard it in 23 of 24 tries).
 - **Measured for the first time in a person's browser:** the abort-then-replace path of pull request 11 (question 17 on [Open questions](Open-questions)) ran 5 times and the recogniser was listening again after each.
 - **A small fault in the check, not fixed:** words that arrive late from an abandoned session are written into the "Chrome wrote" column of the try that is running then (1 try). The try's outcome and the counts above are not affected.
+
+### A stop word in a quiet moment can now be the user's turn (22 December 2026, evening)
+
+**Code (draft, pull request 23, commit `e0c78bc`, off by default):** `stopWordModel: { modelUrl, quietMoment: true }`. When no reply is in progress and the model hears nothing but a stop word, the word is kept for the user's turn and is that turn's text if the recogniser has no words for it. The recogniser's words win when it has any, and the app gets one turn. Where the voice detector called the sound too short and no turn is open, one is opened and ended the way any short answer is. It is not taken when the app has had a turn's text since the sound began, when the sound began as the assistant's voice ended, or when the assistant said the word in the last 3 seconds. The demo has a tick box for it under the model choice; part 7 of the voice check says in how many tries the model heard the word, took it and it reached the app.
+
+**Why it was built (Measured, above):** in a quiet moment the model heard the word in 23 of 24 tries by two people; the app got it in 11 of 24 and 6 of 24.
+
+**Measured so far:** unit tests in three recogniser modes; a dry run in headless Chrome with a recorded "stop" for a microphone gave one turn "stop" in 6 of 6 tries and no double turn. Chrome wrote that clean recording itself, so the dry run shows the wiring, not the fallback.
+
+**Open:** a person's part 7 run with it on and off (asked for); false turns in a real room, where a lone "no" from a television or a second speaker would now become a turn whenever the model hears it (in the conversation bench with computer voices: 0 of 69 tries where nobody said a stop word outside a reply).
