@@ -265,3 +265,22 @@ Vosk's small English model (40 MB, Apache 2.0) can be given a word list and told
 - **Open:** everything about people. These are computer voices and nine clean clips. No trustworthy clip of the assistant's own voice exists yet to test false stops on: the run meant to collect them had people talking in the room. The Indian English model of the same family did much worse on these American computer voices (21 of 36) and says nothing yet about Indian speakers.
 
 The trial is written up on issue 21. Nothing of it is in the library.
+
+### The same recogniser, second day: false stops on single words (22 December 2026)
+
+The first day's clips had sentences and a few short answers as the "not a stop word" side. A recogniser limited to a word list calls a sentence "something else". A single word that sounds a little like a stop word is another matter, so 314 clean single-word clips were made for it (two computer voices; lists written before scoring), and the quiet-room runs were repeated.
+
+| Word list given to the model | Lone stop word in quiet, heard (60 kept tries, two days) | Ordinary single words taken for a stop word (120 clips) | Sound-alike single words taken for one (96 clips) | Time for a 0.9 s piece |
+| --- | --- | --- | --- | --- |
+| Chrome, for comparison | 2 | | | |
+| 3 stop words | 55 | 35 | 53 | 57 ms |
+| + 36 small words | 46 | 29 | | |
+| + 247 everyday words | 42 | 8 | 23 | 100 ms |
+| The model's whole vocabulary | 40 | 0 | | 870 ms |
+
+- **Measured:** the more words the model may answer with, the fewer false stops and the fewer real stops. No setting has both. The gate on issue 21 is 85 in 100.
+- **Measured:** every false stop in the last two columns was a word that begins or rhymes like a stop word ("now", "way", "top", "waste"). Small words said while listening ("yes", "okay", "right", "hmm", "got it", "I see") gave 0 with the everyday list.
+- **Measured:** the quiet control again: Chrome wrote a lone stop word in 0 of 24 tries on the second day, 2 of 60 over both. A larger second recogniser heard the exact word in 22 of those 24.
+- **Measured:** the assistant speaking alone in a quiet room, 12 tries, half of them replies that begin with "No," or "Wait": 0 false stops. The echo canceller left the assistant's voice at -63 dB or lower, so the model was given near silence. A machine with a weaker canceller is not covered.
+- **Measured, and a limit of the rig:** one stop word over the assistant was heard in 1 of 24 tries on the second day and 14 of 24 on the first; the larger recogniser heard 7 of 24. The computer voice's word arrived 7 to 12 dB weaker than in quiet. A computer voice from the same loudspeaker as the assistant is not a person at the microphone: these runs cannot say how a person's stop word over the assistant fares.
+- **Open:** a person's run of parts 3 and 7 with the sound kept; the keyword spotter (candidate A) on the same clips; any of it in a browser.
