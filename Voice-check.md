@@ -331,3 +331,29 @@ Two people ran the check on their Macs (Chrome 159, built-in microphone, laptop 
 - The kept clips are from an attempt about 15 minutes before the run whose Chrome counts are in the last row (the file times show it): same person, room and words, not the same tries. The clips are on one maintainer's laptop and are not shared.
 - **Open:** false stops on a person's ordinary words (the 8-of-120 figure is from computer voices); the assistant alone on a Mac; any of it in a browser; a second voice; Hindi.
 - **A fault in the tool, not fixed:** a run with a label used before leaves the earlier run's pieces in the sound folder, so a tester who zips the folder sends more than that run.
+
+## The stop-word model in a browser (22 December 2026)
+
+The word-list recogniser of the sections above now runs in a page and is in the library behind an option that is off by default (`stopWordModel`, draft pull request 23, [issue 21](https://github.com/navgurukul/stt-tts-lib/issues/21)). The demo has a switch for it under "Try it on and off": Off, Listening only, On.
+
+**Code.** The voice detector cuts each short sound out of the microphone (pull request 22). With the option on, that sound goes to Vosk's small English model, run by the `vosk-browser` package in a worker of its own. The model may answer only from a list: "stop", "wait", "no", about 250 everyday words, or "none of these". It acts in one case: the detector has paused the reply for that sound, and the model hears nothing but a stop word. Then the reply is stopped; the turn stays open, and its text is what Web Speech wrote, or the model's word if Web Speech wrote nothing. Everything else is only reported (`onStopWordModel`, and log lines that begin `[Stop-word model]`). With `act: false` it never stops anything. With the option off, neither the model nor its package is fetched.
+
+**Measured** (headless Chrome 159 on one laptop; recorded clips or a file in place of the microphone, so no room and no echo):
+
+| What | Result |
+| --- | --- |
+| Same words as the model run natively, 214 clips | 214 of 214 |
+| The second tester's kept clips, quiet | 9 of 12 on the whole clip, 11 of 12 with the cut sound: as native |
+| The same clips over the assistant | 4 of 12, 5 of 12 with the cut sound: as native |
+| One check of a cut sound (about 0.9 s) | 155 ms in the middle, 190 ms at most; 165 to 235 ms inside the voice check |
+| Loading the model | about 2 s the first time from a local server, 0.6 to 0.8 s once the browser has it; the first download is about 40 MB |
+| Voice check part 3 with a computer voice's "stop" as the microphone, model off | paused and carried on, 3 of 3 |
+| The same, model on | stopped, 3 of 3, about 0.6 s after the detector paused the reply |
+
+**Open.**
+
+- No person has tried it in a live conversation. The voice check takes it as `--sts='{"stopWordModel":{"modelUrl":"…"}}'` and then prints in how many tries the model heard the word and in how many it stopped the reply; run the same parts without it for the comparison.
+- How often it stops a reply for a person's ordinary words. Computer voices: 8 of 120 clips of words outside its list were taken for a stop word, and it cannot tell "know" from "no" or "weight" from "wait" (12 of 24).
+- In one person's run the detector did not pause the reply at all in 5 of 12 tries. This build only reports a stop word there.
+- Where the model file is served from. The library has no address of its own; the demo names the copy the vosk-browser project serves. The file is not checked against a size or hash.
+- English only, three words. Memory use is not measured.
