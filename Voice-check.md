@@ -391,3 +391,33 @@ By word, model on: "no" stopped the assistant 4 of 4 times, 0.45 to 0.75 s after
 **Measured: false stops in the conversation bench with the model on** (computer voices, headless Chrome): none. "okay"/"right" 0 of 4, noises 0 of 5, the assistant's own echo 0 of 5, thinking pauses 0 of 18, the assistant's own stop word 0 of 20. "stop", "wait", "no" over the reply stopped it 6 of 6 times.
 
 **Open.** Whether the model should act when the detector never paused the reply (the "stop" case); whether a stop word heard in a quiet moment should reach the app as the user's turn; the word list.
+
+### A second person's run with the model (22 December 2026, about 15:00 IST)
+
+**Measured: the first tester (`komalahire`), MacBook Pro, Chrome 159, built-in microphone and loudspeakers, parts 3 and 7, code `c88d82d`, the word said once.** The two runs were six minutes apart. The check itself left three tries out (the tab was not in front twice, one network error of Chrome's recogniser).
+
+| | Model on | Model off |
+| --- | --- | --- |
+| One word over the assistant that stopped it | 2 of 11 | 0 of 10 |
+| paused, then carried on | 3 | 6 |
+| no reaction | 6 | 4 |
+| Chrome wrote the word | 0 of 11 | 0 of 10 |
+| the model heard the word that was said | 3 of 11 | not running |
+| A stop word in a quiet moment that Chrome wrote | 10 of 12 | 4 of 12 |
+| the model heard it | 11 of 12 | not running |
+
+By word, model on: "wait" 1 of 4, "no" 1 of 4, "stop" 0 of 3. No false stop: the model checked 27 sounds in the run and stopped the reply twice, both times for a word the tester said.
+
+**Both testers together (Measured):** one word said once over the assistant stopped it in **6 of 23 tries with the model on and 0 of 22 with it off.** "no" 5 of 8, "wait" 1 of 8, "stop" 0 of 7.
+
+**Read try by try, model on (Measured):**
+
+- The detector paused the reply in 5 of 11 tries. In 2 of them the model heard the word and the reply stopped, 0.47 and 0.76 s after the pause. In the other 3 it heard a different everyday word and the reply carried on.
+- In the 6 tries with no reaction the sound that reached the library was 128 to 288 ms long, too short for the detector. The model was still given each of those sounds: it heard the right word in 1 ("wait" in 160 ms of sound), a sound-alike of "stop" in 1, another word in 2 and no word in 2. This build only reports there.
+- So acting where the detector never paused the reply would have stopped 1 more try of 6 in this run (2 if the sound-alike counted, as it does for Chrome's text since pull request 13). In the second tester's run the model was given a sound in 1 of the 4 such tries and heard another word. That is 1 right word in 10 never-paused tries across both people: the piece of the word that gets through is mostly too little for the model as well.
+- Length of the sound the detector cut for each word: "no" 416 to 512 ms in a quiet moment against 128 to 288 ms over the assistant; "wait" 512 to 576 ms against 160, 160, 512 and 640 ms; "stop" 224 to 352 ms against 192 to 288 ms. The same direction as the kept-sound measurements above, from another voice.
+- On this Mac the model was ready 13.4 s after the first start (the 40 MB download) and 0.4 s after every later start; one check took 141 to 248 ms.
+
+**The quiet-moment number moved from 10 of 12 to 4 of 12 in six minutes.** **Code:** in a quiet moment the model only reports, so with it on or off the app gets a word only if Chrome writes it. **Measured, from the check's own sound check:** the two runs did not have the same conditions. The assistant alone reached the microphone at -46.5 dB in the model run and at -30.6 dB in the plain run, and other sound was at the microphone in 3 of the plain run's 12 quiet tries (2 of 12 in the model run). The same tester had 11 of 12 that morning. **Open:** what changed between the two runs, and why Chrome's writing of a lone word in silence moves this much on one machine and one voice. Until that is known, a single quiet-moment count is not a result; the over-the-assistant comparison does not rest on it (model off: 0 of 22 across both people).
+
+**Open after two people.** "stop" has not stopped the assistant once (0 of 7): the detector did not pause the reply for it in any of the 7 tries, and the model heard the word in none of the sounds it was given. Whether a sound-alike in the model's answer should count as the stop word, as it does in Chrome's text. A headphones run (asked of the second tester) is still the test of whether the loudspeaker is what cuts the word.
