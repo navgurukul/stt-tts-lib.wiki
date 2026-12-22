@@ -355,5 +355,5 @@ The word-list recogniser of the sections above now runs in a page and is in the 
 - No person has tried it in a live conversation. The voice check takes it as `--sts='{"stopWordModel":{"modelUrl":"…"}}'` and then prints in how many tries the model heard the word and in how many it stopped the reply; run the same parts without it for the comparison.
 - How often it stops a reply for a person's ordinary words. Computer voices: 8 of 120 clips of words outside its list were taken for a stop word, and it cannot tell "know" from "no" or "weight" from "wait" (12 of 24).
 - In one person's run the detector did not pause the reply at all in 5 of 12 tries. This build only reports a stop word there.
-- Where the model file is served from. The library has no address of its own; the demo names the copy the vosk-browser project serves. The file is not checked against a size or hash.
+- Where the model file is served from. The library has no address of its own; the demo names the copy the vosk-browser project serves. **Measured (22 December):** that copy holds the same 14 model files, byte for byte, as the model the numbers above come from (41,184,862 bytes; its SHA-256 is in the README). The library itself does not check the file, and that page is not ours.
 - English only, three words. Memory use is not measured.
