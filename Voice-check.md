@@ -371,7 +371,20 @@ The word-list recogniser of the sections above now runs in a page and is in the 
 
 By word, model on: "no" stopped the assistant 4 of 4 times, 0.45 to 0.75 s after the detector's pause. "wait" 0 of 4: the detector paused the reply, the model heard a similar everyday word ("eight", "made", "late"). "stop" 0 of 4 with and without the model: the detector did not react to it at all. In the quiet moment the model heard the right word 12 of 12 times, but it only reports there, so the app got the word only when Chrome wrote it (1 of 12).
 
-**Measured on the same tester's kept sound from the morning:** while the assistant plays, the word reaches the library about half as long as in a quiet moment ("stop" loud for 40 to 280 ms against 400 to 780 ms). The start of the word is what is missing. **Open:** the likely cause is the browser's echo cancellation; a run with headphones is asked for.
+**Measured on the same tester's kept sound from the morning:** while the assistant plays, the word reaches the library about half as long as in a quiet moment ("stop" loud for 40 to 280 ms against 400 to 780 ms). The start of the word is what is missing.
+
+**Measured, a control with the same recorded word each time** (kept sound of four computer-voice runs on a Windows laptop, Chrome 159, loudspeakers; the voice says the identical clip over the assistant and in a quiet moment, so the speaker cannot be the difference):
+
+| Run | "stop" over the assistant | "stop" in a quiet moment |
+| --- | --- | --- |
+| female voice, day 2 | loud for 120 ms, peak -41 dB | 380 ms, -21 dB |
+| male voice, day 2 | 140 ms, -33 dB | 340 ms, -28 dB |
+| female voice, day 1 | 80 ms, -38 dB | 560 ms, -20 dB |
+| male voice, day 1 (played louder) | 370 ms, -21 dB | 540 ms, -11 dB |
+
+"wait" and "no" lose as much. So what the library gets of a word said while the assistant plays is a half to a quarter as long and 5 to 20 dB quieter than the same word in silence, on two machines and two operating systems. This is the reason one word over the assistant fails where a sentence does not: by the time the browser lets the voice through, the word is over. **Open:** which part of the browser's sound processing does it (echo cancellation is the likely one), and whether it also happens with headphones; a headphones run is asked for.
+
+**Measured, by mixing recordings: listening without echo cancellation is not a way round it.** With a stop word mixed into the assistant's own voice at the same loudness, the word-list model finds it in 4 of 24 mixes (8 of 24 with the three words alone), and never as a lone word; with the word 20 dB louder, 12 of 24.
 
 **Measured: the word list is the only dial.** On that tester's 12 kept tries over the assistant the model hears the word 5 times with the everyday list and 10 times with the three stop words alone; with computer voices the three-word list takes a lone other word for a stop word in 39 of 120 clips against 10 of 120. The model's confidence value does not separate the two, and leaving the sound-alikes out of the everyday list changes nothing.
 
