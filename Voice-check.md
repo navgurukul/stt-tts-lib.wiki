@@ -457,4 +457,14 @@ Read from the seven result files two people made on Macs (Chrome 159) on 22 Dece
 
 **Measured so far:** unit tests in three recogniser modes; a dry run in headless Chrome with a recorded "stop" for a microphone gave one turn "stop" in 6 of 6 tries and no double turn. Chrome wrote that clean recording itself, so the dry run shows the wiring, not the fallback.
 
+**Measured (the same dry run with a clip Chrome does not write; 22 December 2026, about 18:30 IST, commit `e0c78bc`, headless Chrome 159 on Windows):** the same computer voice's "stop", made worse on purpose by a script (echo and noise added, the word at about -30 dB), was the file for a microphone; part 7, 18 tries a run. Chrome's recogniser wrote nothing in any of the 54 tries of the three runs, so every turn below came from the model's word.
+
+| Run | Tries the clip's word fell in | The model heard "stop" | Taken for the turn | The app got the turn "stop" |
+| --- | --- | --- | --- | --- |
+| Hand-over on, defaults | 12 | 9 | 9 | 6 of the 6 whose turn ended before the try closed (the other 3 were taken in the try's last half second) |
+| Hand-over off, model on | 15 | 14 | 0 | 0 of 14: the detector ended each turn with nothing |
+| Hand-over on, the detector's `minSpeechMs` raised to 700 so that it calls the word too short | 11 | 8 | 8 | 6 of the 6 whose turn ended before the try closed (the other 2 were taken in the try's last 0.15 s) |
+
+One turn each, no double turn, and no turn in a try the word did not fall in. From the library's report of the sound to the app having the turn: 0.97 to 1.14 s where the detector had opened the turn (the turn ends when the detector ends it), 0.35 to 0.44 s where the model's word opened it. Limits: one clip of one computer voice saying "stop", made worse by a script and not by a room; a file for a microphone has no echo; the file repeats on its own clock, so the word misses some tries and some tries close before the turn ends; the too-short case was reached through a setting, not at the defaults. This shows that the fallback works in a browser, in both of its cases. It does not show how often a person's word gets that far.
+
 **Open:** a person's part 7 run with it on and off (asked for); false turns in a real room, where a lone "no" from a television or a second speaker would now become a turn whenever the model hears it (in the conversation bench with computer voices: 0 of 69 tries where nobody said a stop word outside a reply).
