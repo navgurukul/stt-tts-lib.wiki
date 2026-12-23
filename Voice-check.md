@@ -495,3 +495,27 @@ With it on the app got one turn per word, about 2.5 s after the cue (the word is
 **Open:** 0.7 s is a first guess from one turn. It has not been run against real room talk, and no person has run with it. In a person's part 7 run, read the "left alone" line: a real word there means the rule costs something.
 
 **Also found that night (Measured, pull request 29 into `main`):** on Windows on a busy laptop, a bench or voice-check run started right after another failed with "Chrome did not open the bench page" in 3 of 7 tries: the killed Chrome of the run before took 10 to 30 s to go. The script now asks Chrome to close and waits for it; 9 of 9 back-to-back starts worked after that. The same commit is on pull request 23's branch.
+
+### The hand-over with a person's voice, on and off (23 December 2026)
+
+**Measured (part 7, pull request 23 at `1de9aa4`, Chrome 159 on macOS, loudspeakers, the first tester; she says "stop", "wait" or "no" once after the cue while the assistant is silent; 12 tries with `quietMoment` on, then 12 with it off; both result files read try by try, and they match the scorecards):**
+
+| | `quietMoment` on | off |
+| --- | --- | --- |
+| The model heard the word that was said | 12 of 12 | 12 of 12 |
+| Reached the app | 10 of 12 | 8 of 12 |
+| "stop" / "wait" / "no" | 4 of 4 / 2 of 4 / 4 of 4 | 4 of 4 / 4 of 4 / 0 of 4 |
+| Of those, Chrome wrote it / the model's word was used | 3 / 7 | 8 / 0 |
+| Chrome wrote nothing | 7 | 4, all of them "no" |
+| A stop word taken that was not the one said (a turn nobody meant) | 0 of 12 | |
+| Left alone by the 0.7 s rule | 0 of 12 | |
+
+- **The hand-over did what it is for, with a person.** Chrome left 7 of the 12 words empty in the run with it on, and all 7 reached the app through the model, one turn each. With it off, the 4 words Chrome left empty were lost. The clearest difference is "no": 4 of 4 against 0 of 4.
+- **The two misses with it on are Chrome's, not the model's.** The model heard "wait" both times. Chrome wrote a word that sounds like it, and in this build Chrome's text wins whenever it has any. Whether the model's lone stop word should win over one near-miss word from Chrome is **Open**: two tries are too few to decide.
+- **No turn nobody meant** in 12 tries in a quiet room, and each try had exactly one sound from the voice detector, one check by the model and at most one turn.
+- **The 0.7 s rule was not tested by this run.** One word had other sound before it (1.08 s earlier) and was taken; none was left alone. The scorecard hid that line when its count was 0, which is why the tester could not find it; from commit `752405c` it shows "0 of 12".
+- **The model heard this voice in quiet 24 of 24 times; Chrome wrote it 11 of 24.** That is the same order as her quiet-moment counts the day before (11, 10 and 4 of 12).
+- **Loudness is not explained.** The sound check read her voice at -46 and -41 dB (by her account much lower than the day before on the same Mac and loudspeakers) and the assistant at -84 and -80 dB, so the page warned that the assistant did not reach the microphone. Inside each run the loudest moment of a try rises from about -36 dB in the first tries to between -10 and -20 dB in the last. That fits the browser's automatic gain starting low, or the tester speaking up; the files cannot tell which. **Open.**
+- **A known scorecard fault showed again:** the page's count of how often the tester spoke read 2 to 5 in 15 of the 24 tries, while the voice detector reported one sound in every try. The line "tries with other sound at the microphone" (8 of 12 in both runs) comes from the same count and is too eager.
+
+**Limits:** one person, one Mac, 12 tries of each kind, one run each; Chrome's own count moves this much between runs on the same day. A headphones run and a second person's run are open, and so is a maintainer's yes or no on keeping `quietMoment`.
