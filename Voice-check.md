@@ -543,7 +543,25 @@ With it on the app got one turn per word, about 2.5 s after the cue (the word is
 
 **Code (pull request 23, `4cf3a73`, 23 December, unit tests only):** that case is closed. After a gap in microphone frames, and until the guard has enough levels again to compare, it has no opinion: the detector's speech is taken as the user's, as with the guard off, and the log says so (`[Echo guard] Cannot tell after a gap in microphone frames`). The scorecard counts the tries in which that happened. The start of a reply and the last of the echo, with no frames missing, are judged as before. The price: over a loudspeaker, an echo the detector reports in the short time after such a gap can pause the assistant for a moment.
 
-**Open:** whether frame gaps are what happened on the headset. The next headset run reads like this: the new scorecard line counts tries and "the echo guard ignored speech after the cue" is at or near 0, then gaps were the cause; the ignored line still counts tries, then the reason in each line names a second cause; neither line and still no reaction, then the detector never reported the word.
+**Measured (a second tester, 23 December, Chrome 159 on macOS, part 3, model off, pull request 23 at `e93d3d8`: the build with the numbers in the log line, before the fix of `4cf3a73`):** frame gaps are what happened on the Bluetooth headset.
+
+| | Bluetooth headset and its microphone | Wired earphones |
+|---|---|---|
+| The assistant alone, the tester, at the microphone | -94.9 dB, -13.6 dB | -69.1 dB, -23.6 dB |
+| One word stopped the assistant | 0 of 12 | 1 of 12 |
+| The guard ignored the speech | 11 | 1 |
+| of those, the line names missing microphone frames | 11 | 0 |
+| Paused, Chrome wrote nothing, carried on | 0 | 6 |
+| A sound too short for the voice detector | 0 | 4 |
+| Nothing reported at all | 1 | 0 |
+| Chrome wrote the word | 0 of 12 | 1 of 12 |
+
+- On the Bluetooth microphone all 11 guard lines read `nothing to compare with`, microphone and expected echo `not known`, `0 in this stretch`, and `no microphone frames for` 48 to 105 ms: the frames were still missing when the guard was asked. The detector reported the sound as speech in all 11. Over the whole run the guard learnt from two or three samples, so it hardly ever held levels while the assistant spoke: the gaps come again and again, not once before a word. **Open:** why the detector's frames arrive that way on a Bluetooth microphone.
+- **Code, not run:** this is the state `4cf3a73` changes; read against the 11 lines, each would now be let through as "cannot tell". No person has run that build on a headset. Without the model Chrome wrote none of the 12 words, so the fix alone is expected to turn "no reaction" into "paused, then carried on" (a reading, not measured); the run with the model on says whether the reply stops.
+- **A second cause, 1 of 12 on the wired earphones, not fixed:** the guard compared, and expected an echo of -24 dB on a microphone the assistant alone reaches at -69 dB (delay 700 ms, learnt from 3 samples, no frames missing). A reading, not shown: with no echo the delay measure settles by chance, what was learnt is thrown away when it changes, and the first ratios after that are taken as the echo whatever was at the microphone.
+- With wired earphones the guard is a small part of the loss. The larger parts are the ones known from loudspeakers: Chrome writes nothing after the pause (6), and the sound is too short for the detector (4).
+
+**Next:** the same Bluetooth headset at `4cf3a73` or later, part 3, model off and on. Written up on [issue 30](https://github.com/navgurukul/stt-tts-lib/issues/30).
 
 **Code (`main` at `57ad4f6`, `userIsSpeaking` in `src/consumer/speech-to-speech.ts`):** the line "no louder than the assistant's echo" covers two cases. One is the comparison it names. The other: the guard has nothing to compare (it holds too few levels to reach back by its delay, 150 ms until measured, or the assistant was silent that long ago) and the assistant was audible within that delay plus 200 ms. One look that finds no microphone frames empties the guard's levels, so a gap in the frames just before a word leads to the second case. Whether the headset runs were that case is **Open**; the old line cannot say.
 
