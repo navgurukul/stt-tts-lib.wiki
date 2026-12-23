@@ -519,3 +519,20 @@ With it on the app got one turn per word, about 2.5 s after the cue (the word is
 - **A known scorecard fault showed again:** the page's count of how often the tester spoke read 2 to 5 in 15 of the 24 tries, while the voice detector reported one sound in every try. The line "tries with other sound at the microphone" (8 of 12 in both runs) comes from the same count and is too eager.
 
 **Limits:** one person, one Mac, 12 tries of each kind, one run each; Chrome's own count moves this much between runs on the same day. A headphones run and a second person's run are open, and so is a maintainer's yes or no on keeping `quietMoment`.
+
+### A headset run: the echo guard, not Chrome, drops the word (23 December 2026)
+
+**Measured (a second tester, Chrome 159 on macOS, a Bluetooth headset and its microphone, pull request 23 at `752405c`, parts 3 and 7):**
+
+| | Without the model | With the model |
+| --- | --- | --- |
+| Part 3: one word stopped the assistant | 0 of 12 | 5 of 11 |
+| Part 3: the echo guard ignored the word | 9 | 4 |
+| Part 3: Chrome wrote the word | 0 | 1 |
+| Part 7: a quiet stop word reached the app | 9 of 12 | 4 of 12 (the model heard 11; `quietMoment` was not on) |
+
+- The assistant alone read -80 and -56 dB at the microphone and the tester's word about -10 dB: there was no echo, and the library's echo guard still called the word "no louder than the assistant's echo" in 13 of 24 tries, and never took one back. In 17 loudspeaker runs on file (about 250 tries) it did so 0 times.
+- Where the detector paused the reply and the model heard the word, the reply stopped: 5 of 5. In 2 more tries the model heard the right word after the guard had already kept the reply playing.
+- Without the model Chrome wrote none of the 12 words. So a headset alone does not make a lone word work; it removes the echo, and then the library's own guard is in the way.
+
+**Open ([issue 30](https://github.com/navgurukul/stt-tts-lib/issues/30)):** why. The guard's class replayed over the levels the page recorded says "the user" in all 13, so the levels the library gave it (from the voice detector's frames) must have differed. Next: the guard's log line says its numbers; two short runs (the same headset; wired earphones with the laptop's microphone); then a fix with a test.
