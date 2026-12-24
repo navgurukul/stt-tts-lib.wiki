@@ -566,3 +566,58 @@ With it on the app got one turn per word, about 2.5 s after the cue (the word is
 **Code (`main` at `57ad4f6`, `userIsSpeaking` in `src/consumer/speech-to-speech.ts`):** the line "no louder than the assistant's echo" covers two cases. One is the comparison it names. The other: the guard has nothing to compare (it holds too few levels to reach back by its delay, 150 ms until measured, or the assistant was silent that long ago) and the assistant was audible within that delay plus 200 ms. One look that finds no microphone frames empties the guard's levels, so a gap in the frames just before a word leads to the second case. Whether the headset runs were that case is **Open**; the old line cannot say.
 
 **In draft pull request 31 (23 December, unit tests only, not run in a browser):** the line now ends with the guard's numbers: the microphone's level now and over 400 ms, the echo it expected, for how long the microphone was louder, its delay and how often the delay was measured anew, and in how many of its looks it found no microphone frames. Nothing the guard decides changes. The branch testers run did not wait for it: it has its own version of the line, written the same hour (the paragraph on `e93d3d8` above). **Measured (a test merge of the two branches, 23 December):** they conflicted in `src/consumer/speech-to-speech.ts` and `tests/echo-guard.test.ts`. **Settled the same day:** pull request 23's version stays. **Code (pull request 31 at `93031e0`):** the branch now holds that version in place of its first one, and the frame-gap fix of `4cf3a73` came with it, so pull request 31 does change one decision of the guard. Left out there: the voice check's scorecard lines, which are not on `main`. Unit tests only; not run on a headset, in a browser or with a voice. **Open:** when `main` with this reaches pull request 23, a trial merge by its author stops in `src/consumer/speech-to-speech.ts` and `README.md` (not repeated here).
+
+### The Bluetooth headset on the fixed build, and a first person on Windows (24 December 2026)
+
+**Measured (a second tester, Chrome 159 on macOS, the same Bluetooth headset and its microphone, part 3, pull request 23 at `4cf3a73`; the assistant alone at -95 and -93 dB at the microphone, the tester at -14 dB):** frame gaps were this headset's cause, and the fix of `4cf3a73` closes it.
+
+| | Without the model | With the model |
+|---|---|---|
+| One word stopped the assistant | 0 of 11 | 9 of 12 |
+| The guard ignored the speech | 0 | 0 |
+| The guard could not tell after a gap in microphone frames; the word was taken as speech | 5 | 8 |
+| The reply paused | 9 | 10 |
+| Paused, then carried on | 9 | 1 |
+| No reaction | 2 | 2 |
+| Chrome wrote the word | 0 | 0 |
+| The model heard the word that was said | not on | 10 |
+
+One try of the run without the model is left out (Chrome's recogniser reported a network error); it has the "could not tell" line too.
+
+- On the build before the fix the guard ignored 11 of 12 words on this headset and the reply never paused. On the fixed build it ignored 0 of 23, wrote "Cannot tell after a gap in microphone frames" in 13 of them, and the reply paused in 19. The same person, headset, laptop and part.
+- With the model on, one word stopped the assistant 9 of 12 times ("no" 4 of 4, "wait" 3 of 4, "stop" 2 of 4), against 5 of 11 on the build before the fix. In each of the 9 the detector had paused the reply and the model named the word 0.26 to 0.34 s after the sound ended; the reply was quiet 1.6 to 2.4 s after the cue, the tester's reaction time included.
+- The 3 misses with the model on: nothing was reported at the microphone at all (1); a sound of 0.29 s, under the detector's 0.4 s, in which the model heard "stop" but was not allowed to act, because the detector had not paused the reply (1); "wait" heard as another word (1).
+- Without the model the count does not move: 0 of 11, because Chrome wrote none of the words. The fix turns "no reaction" into "paused, then carried on" (9 of 11), which is what reading the code had predicted.
+- The second cause on [issue 30](https://github.com/navgurukul/stt-tts-lib/issues/30) (the guard learns "the echo" from the person's own word) did not show: 0 ignored words in 23 tries. At about 1 word in 100 that neither confirms nor clears it.
+- **Open:** why the detector's frames stop on a Bluetooth microphone (14 of the 24 tries have the gap line). What the fix costs on loudspeakers, where an echo reported just after a gap can now pause the assistant for a moment, is not measured: a headset has no echo, and in the loudspeaker run below the gap line was written 0 times in 24 tries.
+
+**Measured (a third tester, Chrome 159 on Windows, the laptop's loudspeakers and built-in microphone, parts 3 and 7, pull request 23 at `4cf3a73`):** the first run of the voice check by a person on Windows.
+
+| | Without the model | With the model |
+|---|---|---|
+| The assistant alone, the tester, at the microphone | -38.8 dB, -13.2 dB | -26.8 dB, -12.6 dB |
+| Part 3: one word stopped the assistant | 0 of 12 | 8 of 12 |
+| Part 3: paused, then carried on | 9 | 2 |
+| Part 3: no reaction, a sound too short for the detector | 3 | 2 |
+| Part 3: Chrome wrote the word | 0 | 0 |
+| Part 3: the model heard the word that was said | not on | 9 |
+| Part 3: the guard ignored the speech, or could not tell after a gap | 0 | 0 |
+| Part 7: a quiet stop word reached the app | 11 of 12 | 10 of 12 (`quietMoment` was not on; the model heard 9) |
+
+- Without the model Windows reads like the Mac: a lone word over the assistant never stopped it, and Chrome wrote none of the 12.
+- With the model: 8 of 12 ("stop" 3 of 4, "no" 3 of 4, "wait" 2 of 4), and no stop that nobody meant in the 24 tries. The 4 misses: the model heard another word (2); no word in a sound of 0.16 s (1); "stop" heard in a sound of 0.19 s that was too short for the detector, so the reply had not been paused and the model was not allowed to act (1).
+- The word reaches the library short here too: 0.16 to 0.38 s over the assistant (median 0.26 s), 0.22 to 0.61 s in a quiet moment.
+- A check by the model took 0.41 to 0.67 s on this laptop, against 0.26 to 0.34 s on the Mac above. The reply was quiet 2.0 to 3.0 s after the cue.
+- **Open:** the assistant alone was 12 dB louder at the microphone in the run with the model than in the run without (13 minutes apart); the tester has been asked whether the volume or the laptop's place changed. One person, one machine, 12 tries a column: a handful of tries moves by chance.
+
+**All runs by people with the model off and on, one word said once over the assistant (pull request 23):**
+
+| | Without the model | With the model |
+|---|---|---|
+| Mac, loudspeakers, two people (22 December) | 0 of 22 | 6 of 23 |
+| Mac, Bluetooth headset, before the frame-gap fix (23 December) | 0 of 12 | 5 of 11 |
+| Mac, Bluetooth headset, fixed build (24 December) | 0 of 11 | 9 of 12 |
+| Windows, loudspeakers, a third person (24 December) | 0 of 12 | 8 of 12 |
+| Together | 0 of 57 | 28 of 58 |
+
+No stop that nobody meant was seen in the runs of 22 and 24 December (the headset run of 23 December was not read for it). **Open:** false stops on a person's ordinary speech (a listening-only run, `"act": false`) are still not counted.
